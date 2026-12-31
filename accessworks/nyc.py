@@ -1212,7 +1212,7 @@ def build(folder, service_date, hours=(8,), departures_per_hour=2, window_minute
             "It is not the whole day or the whole year.",
             f"The timetable is the one for {service_date:%d %B %Y}, applied to every day.",
             "Every elevator ride is assumed to take 90 seconds. Elevator locations come from MTA's inventory and, in big "
-            "complexes, from volunteer-checked Data Clinic maps made around 2021. Nobody visited the stations.",
+            "complexes, from Data Clinic maps made around 2021. Nobody visited the stations.",
             "Where records are missing or contradict each other, the way is marked unknown, so some real step-free journeys are not counted.",
             "Data obtained from the MTA, data.ny.gov, Transit Lab (CC BY 4.0) and Data Clinic (Apache-2.0), who do not endorse this.",
         ],

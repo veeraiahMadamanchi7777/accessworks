@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AccessWorks plan</title>
 <style>
+  [hidden] { display: none !important; }
   :root {
     --paper: #f6f4ee;
     --ink: #1d2430;
@@ -132,7 +133,7 @@
   <div class="budgets" id="budgets" role="group" aria-label="Budget"></div>
 
   <h2>Where the lost journeys are</h2>
-  <p>Each circle is a station. Bigger means more riders. The orange part shows the share of its step-free journeys that broken elevators took away. A blue ring marks a station with chosen work. A cross means no step-free way today. A question mark means the records do not say.</p>
+  <p>Each circle is a station. Bigger means more riders. The orange part shows the share of its step-free journeys that broken elevators took away. A blue ring marks a station with chosen work.<span data-key> A cross means no step-free way today. A question mark means the records do not say.</span></p>
   <div class="map-wrap">
     <svg class="map" id="map" viewBox="0 0 800 480" role="img" aria-label="Station map"></svg>
   </div>
@@ -140,8 +141,8 @@
     <span><i class="swatch ok" aria-hidden="true"></i> Station</span>
     <span><i class="swatch lost" aria-hidden="true"></i> Lost step-free journeys</span>
     <span><i class="swatch work" aria-hidden="true"></i> Chosen work</span>
-    <span>× No step-free way today</span>
-    <span>? Step-free way unknown</span>
+    <span data-key>× No step-free way today</span>
+    <span data-key>? Step-free way unknown</span>
   </div>
 
   <h2>The ranked list</h2>
@@ -275,7 +276,9 @@
       stations.forEach(function (s) { if (s.riders > maxR) maxR = s.riders; });
       var work = chosenStations(plan);
       var pins = pinIndex(plan);
-      stations.forEach(function (s) {
+      // Large maps have no room for crosses and question marks, so their key goes too.
+      Array.prototype.forEach.call(document.querySelectorAll("[data-key]"), function (key) { key.hidden = many; });
+      stations.filter(function (s) { return !work[s.id]; }).concat(stations.filter(function (s) { return work[s.id]; })).forEach(function (s) {
         var r = (many ? 1.6 : 6) + (many ? 7 : 14) * Math.sqrt((s.riders || 0) / maxR);
         var share = Math.max(0, Math.min(1, s.lost_share || 0));
         var fill = "#d9d3c5";
