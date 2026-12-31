@@ -4,7 +4,6 @@ import unittest
 from datetime import date
 from pathlib import Path
 
-from accessworks.impact import outage_impact
 from accessworks.model import load_network
 from accessworks.router import Router
 
@@ -67,6 +66,7 @@ class Journeys(Base):
 
 class Impact(Base):
     def check(self, out, lost, extra):
+        from accessworks.impact import outage_impact
         i = outage_impact(self.r, P | set(out))
         self.assertEqual((i.lost, i.extra_rider_minutes, i.became_unknown), (lost, extra, 0))
         self.assertEqual(i.not_accessible_before, 50)  # F-G 30, F-H 20
