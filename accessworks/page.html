@@ -132,7 +132,7 @@
   <div class="budgets" id="budgets" role="group" aria-label="Budget"></div>
 
   <h2>Where the lost journeys are</h2>
-  <p>Each circle is a station. Bigger means more riders. Orange means a larger share of step-free journeys through that station were lost. A blue ring marks a station with chosen work. A cross means there is no documented step-free way. A question mark means we do not know.</p>
+  <p>Each circle is a station. Bigger means more riders. The orange part shows the share of its step-free journeys that broken elevators took away. A blue ring marks a station with chosen work. A cross means no step-free way today. A question mark means the records do not say.</p>
   <div class="map-wrap">
     <svg class="map" id="map" viewBox="0 0 800 480" role="img" aria-label="Station map"></svg>
   </div>
@@ -140,7 +140,7 @@
     <span><i class="swatch ok" aria-hidden="true"></i> Station</span>
     <span><i class="swatch lost" aria-hidden="true"></i> Lost step-free journeys</span>
     <span><i class="swatch work" aria-hidden="true"></i> Chosen work</span>
-    <span>× No documented step-free way</span>
+    <span>× No step-free way today</span>
     <span>? Step-free way unknown</span>
   </div>
 
@@ -179,8 +179,7 @@
       if (n == null) return "—";
       var x = Number(n);
       if (!isFinite(x)) return String(n);
-      if (Math.abs(x - Math.round(x)) < 1e-6) return String(Math.round(x));
-      return x.toFixed(1);
+      return x.toLocaleString("en-US", { maximumFractionDigits: Math.abs(x) < 10 ? 1 : 0 });
     }
     function planNow() { return plans[budget]; }
 
@@ -242,6 +241,12 @@
       var ys = stations.map(function (s) { return s.y; });
       var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
       var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+      if (!rep.made_up) {  // real coordinates are degrees: keep the city's shape
+        var cx = (minX + maxX) / 2, cy = (minY + maxY) / 2, k = Math.cos(cy * Math.PI / 180);
+        var half = Math.max((maxY - minY) / 2, (maxX - minX) * k / 2 * 408 / 728);
+        minY = cy - half; maxY = cy + half; minX = cx - half * 728 / 408 / k; maxX = cx + half * 728 / 408 / k;
+      }
+      var many = stations.length > 60;
       if (minX === maxX) { minX -= 1; maxX += 1; }
       if (minY === maxY) { minY -= 1; maxY += 1; }
       var pad = 36;
@@ -260,7 +265,7 @@
             points: pts.join(" "),
             fill: "none",
             stroke: "#8a8478",
-            "stroke-width": "3",
+            "stroke-width": rep.stations.length > 60 ? "1" : "3",
             "stroke-linejoin": "round",
             "stroke-linecap": "round"
           }));
@@ -271,9 +276,9 @@
       var work = chosenStations(plan);
       var pins = pinIndex(plan);
       stations.forEach(function (s) {
-        var r = 6 + 14 * Math.sqrt((s.riders || 0) / maxR);
+        var r = (many ? 1.6 : 6) + (many ? 7 : 14) * Math.sqrt((s.riders || 0) / maxR);
         var share = Math.max(0, Math.min(1, s.lost_share || 0));
-        var fill = share > 0.02 ? "#c2410c" : "#d9d3c5";
+        var fill = "#d9d3c5";
         var g = svgEl("g");
         if (work[s.id]) {
           g.appendChild(svgEl("circle", {
@@ -283,15 +288,16 @@
         }
         g.appendChild(svgEl("circle", {
           cx: X(s.x), cy: Y(s.y), r: r,
-          fill: fill, stroke: "#1d2430", "stroke-width": "1.5"
+          fill: fill, stroke: "#1d2430", "stroke-width": many ? "0.5" : "1.5"
         }));
-        if (share > 0.02) {
+        if (share > 0.005) {
           g.appendChild(svgEl("circle", {
-            cx: X(s.x), cy: Y(s.y), r: Math.max(2, r * share),
+            cx: X(s.x), cy: Y(s.y), r: r * Math.sqrt(share),
             fill: "#c2410c", opacity: "0.95"
           }));
         }
-        if (s.step_free === "none") {
+        if (many && !work[s.id]) { svg.appendChild(g); return; }
+        if (s.step_free === "none" || s.step_free === "proposed") {
           var t = svgEl("text", {
             x: X(s.x), y: Y(s.y) + 4,
             "text-anchor": "middle", fill: "#1d2430",
@@ -322,9 +328,10 @@
         }
         var name = svgEl("text", {
           x: X(s.x), y: Y(s.y) + r + 14,
-          "text-anchor": "middle", fill: "#1d2430", "font-size": "11"
+          "text-anchor": "middle", fill: "#1d2430", "font-size": many ? "9" : "11",
+          stroke: "#fffdf8", "stroke-width": "3", "paint-order": "stroke"
         });
-        name.textContent = s.name;
+        name.textContent = many ? "" : s.name;
         g.appendChild(name);
         svg.appendChild(g);
       });
@@ -335,7 +342,7 @@
       while (box.firstChild) box.removeChild(box.firstChild);
       var nElev = (plan.chosen || []).length;
       document.getElementById("list-intro").textContent =
-        "Each card is one step. A step can name more than one elevator when they only help together. Open the table to see the journeys behind the number.";
+        "Each card is one step. A step can name more than one elevator when they are worth more together. Open the table to see the journeys behind the number.";
       (plan.steps || []).forEach(function (step) {
         var card = el("article", { class: "step" });
         var names = (step.elevators || []).map(function (e) {
@@ -344,7 +351,7 @@
         card.appendChild(el("h3", null, "Step " + step.rank + ". " + names));
         card.appendChild(el("p", null, fmt(step.restored) + " step-free journeys come back at this step."));
         if (step.together) {
-          card.appendChild(el("div", { class: "together" }, "These elevators only help together."));
+          card.appendChild(el("div", { class: "together" }, Object.keys(step.alone).every(function (k) { return !step.alone[k]; }) ? "These elevators only help together." : "These elevators are worth more together."));
           var bits = [];
           Object.keys(step.alone || {}).forEach(function (id) {
             bits.push(id + " alone would restore " + fmt(step.alone[id]));
@@ -382,7 +389,7 @@
         var moreJ = step.more_journeys || 0;
         var total = sum + moreJ;
         var label = "Total";
-        if (moreN) label = "Total, including and " + moreN + " more rows, " + fmt(moreJ) + " journeys";
+        if (moreN) label = "Total, with " + fmt(moreN) + " more rows worth " + fmt(moreJ) + " journeys (all rows are in plan.csv)";
         fr.appendChild(el("td", { colspan: "4" }, label));
         fr.appendChild(el("td", null, fmt(total)));
         fr.appendChild(el("td", { colspan: "2" }, "Matches " + fmt(step.restored)));
@@ -430,7 +437,7 @@
       var n = (plan.chosen || []).length;
       document.getElementById("headline-num").textContent = fmt(plan.restored);
       document.getElementById("headline").textContent =
-        "Fix these " + n + " elevator" + (n === 1 ? "" : "s") +
+        (plan.steps.some(function (s) { return s.elevators.some(function (e) { return e.status === "proposed"; }); }) ? "Fix or build these " : "Fix these ") + n + " elevator" + (n === 1 ? "" : "s") +
         " and " + fmt(plan.restored) + " step-free journeys come back.";
       drawMap(plan);
       drawSteps(plan);

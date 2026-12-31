@@ -1,0 +1,89 @@
+{
+ "after_the_fact": true,
+ "budget": 10,
+ "plans": {
+  "accessworks": [
+   "EL130",
+   "EL207X",
+   "EL213",
+   "EL225",
+   "EL234",
+   "EL268X",
+   "EL296",
+   "EL393",
+   "EL414",
+   "EL437"
+  ],
+  "busiest_station": [
+   "EL231X",
+   "EL244",
+   "EL290X",
+   "EL291X",
+   "EL296",
+   "EL716",
+   "EL717X",
+   "EL719",
+   "EL728X",
+   "EL729X"
+  ],
+  "longest_outage": [
+   "EL132",
+   "EL135",
+   "EL22X",
+   "EL290X",
+   "EL306",
+   "EL307",
+   "EL393",
+   "EL414",
+   "EL701",
+   "EL729X"
+  ],
+  "hours_times_riders": [
+   "EL135",
+   "EL225",
+   "EL22X",
+   "EL244",
+   "EL290X",
+   "EL306",
+   "EL307",
+   "EL414",
+   "EL717X",
+   "EL729X"
+  ],
+  "busiest_one_per_station": [
+   "EL244",
+   "EL290X",
+   "EL729X",
+   "EL213",
+   "EL245",
+   "EL225",
+   "EL22X",
+   "EL234",
+   "EL215",
+   "EL278"
+  ]
+ },
+ "all_outages": {
+  "accessworks": 112376.04290000001,
+  "busiest_station": 0.0,
+  "longest_outage": 45381.65210000001,
+  "hours_times_riders": 44804.25940000001,
+  "busiest_one_per_station": 6458.481600000001,
+  "everything_repaired": 160563.2309
+ },
+ "only_failures_that_began_later": {
+  "accessworks": 24563.3214,
+  "busiest_station": 0.0,
+  "longest_outage": 579.3725,
+  "hours_times_riders": 0.0,
+  "busiest_one_per_station": 6462.1503,
+  "everything_repaired": 72750.5094
+ },
+ "all_outages_without_flushing": {
+  "accessworks": 67056.5381,
+  "busiest_station": 0.0,
+  "longest_outage": 574.7918999999999,
+  "hours_times_riders": 0.0,
+  "busiest_one_per_station": 6458.481600000001
+ }
+}

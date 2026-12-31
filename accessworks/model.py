@@ -123,6 +123,7 @@ class Network:
     demand: tuple[Demand, ...]
     outages: tuple[Outage, ...]
     baseline_state: frozenset[str]
+    notes: tuple[str, ...] = ()
 
 
 NODE_KINDS = frozenset({"street", "mezzanine", "platform"})
@@ -354,6 +355,7 @@ def network_from_dict(raw: Mapping[str, Any]) -> Network:
         demand=tuple(demand),
         outages=tuple(outages),
         baseline_state=frozenset(proposed),
+        notes=tuple(str(n) for n in raw.get("notes") or ()),
     )
 
 

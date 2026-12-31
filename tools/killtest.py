@@ -9,6 +9,7 @@ import json
 import random
 import statistics
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
@@ -41,22 +42,26 @@ def part_a():
                 passed=right >= 196 and not false_accessible and len(stations) >= 30)
 
 
+def one_city(c):
+    net = network_from_dict(make_city(c))
+    router = Router(net)
+    train, test = (Problem(router, build_slots(net, p)) for p in periods())
+    rand = random.Random(c)
+    plans = dict(accessworks=train.greedy_bundle(K).chosen, single_greedy=train.greedy_single(K).chosen,
+                 busiest_station=busiest_station(train, K).chosen, longest_outage=longest_outage(train, K).chosen,
+                 hours_times_riders=hours_times_riders(train, K).chosen)
+    score = {m: test.value(R).restored for m, R in plans.items()}
+    score["random"] = statistics.mean(test.value(rand.sample(train.candidates, K)).restored for _ in range(50))
+    score["hindsight_all"] = test.value(train.candidates).restored
+    row = dict(city=c, broken_in_training=len(train.candidates), restored_in_held_out=score, chosen=plans,
+               restored_in_training={m: train.value(R).restored for m, R in plans.items()})
+    print(c, {k: round(v) for k, v in score.items()}, flush=True)
+    return row
+
+
 def part_b():
-    rows = []
-    for c in CITIES:
-        net = network_from_dict(make_city(c))
-        router = Router(net)
-        train, test = (Problem(router, build_slots(net, p)) for p in periods())
-        rand = random.Random(c)
-        plans = dict(accessworks=train.greedy_bundle(K).chosen, single_greedy=train.greedy_single(K).chosen,
-                     busiest_station=busiest_station(train, K).chosen, longest_outage=longest_outage(train, K).chosen,
-                     hours_times_riders=hours_times_riders(train, K).chosen)
-        score = {m: test.value(R).restored for m, R in plans.items()}
-        score["random"] = statistics.mean(test.value(rand.sample(train.candidates, K)).restored for _ in range(50))
-        score["hindsight_all"] = test.value(train.candidates).restored
-        rows.append(dict(city=c, broken_in_training=len(train.candidates), restored_in_held_out=score, chosen=plans,
-                         restored_in_training={m: train.value(R).restored for m, R in plans.items()}))
-        print(c, {k: round(v) for k, v in score.items()}, flush=True)
+    with Pool(4) as pool:
+        rows = pool.map(one_city, CITIES, chunksize=1)
     pooled = {m: sum(x["restored_in_held_out"][m] for x in rows) for m in rows[0]["restored_in_held_out"]}
     wins = {m: sum(x["restored_in_held_out"]["accessworks"] > x["restored_in_held_out"][m] for x in rows)
             for m in pooled if m not in ("accessworks", "hindsight_all")}

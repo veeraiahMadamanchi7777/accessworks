@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>AccessWorks demo scenes</title>
+<style>
+*{box-sizing:border-box}body{margin:0;width:1280px;height:720px;overflow:hidden;background:#f6f4ee;color:#1d2430;font:28px/1.35 -apple-system,"Helvetica Neue",Arial,sans-serif}
+h1{font-size:50px;line-height:1.12;margin:0;letter-spacing:-.5px}#s{position:absolute;left:64px;right:64px;top:44px}
+#tag{position:absolute;right:28px;top:20px;font-size:20px;font-weight:700;padding:6px 14px;background:#efe6c8;border:2px solid #1d2430}
+#cap{position:absolute;left:0;right:0;bottom:0;min-height:96px;padding:16px 64px 20px;background:#1d2430;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;text-align:center}
+svg{position:absolute;left:0;top:0}.bar{display:grid;grid-template-columns:330px 1fr;align-items:center;gap:18px;margin:15px 0;font-size:27px}
+.track{display:flex;align-items:center;gap:14px}.fill{height:36px;border-radius:0 4px 4px 0;background:#5f6673}.fill.a{background:#0b5fa5}
+b.v{font-variant-numeric:tabular-nums}ul{margin:26px 0;padding-left:34px}li{margin:18px 0}small{font-size:21px;color:#4b5260}
+ol{margin:20px 0 0;padding-left:44px;font-size:25px}ol li{margin:12px 0}
+</style><div id="s"></div><div id="tag"></div><div id="cap"></div><script>
+const D=/*DATA*/null,B="#0b5fa5",O="#c2410c",I="#1d2430",G="#8d8778",f=n=>Math.round(n).toLocaleString("en-US")
+const S=document.getElementById("s"),svg=(w,h,x)=>`<svg width="1280" height="624" viewBox="0 0 1280 624">${x}</svg>`
+const T=(x,y,t,o="")=>`<text x="${x}" y="${y}" font-size="24" text-anchor="middle" fill="${I}" ${o}>${t}</text>`
+const X=(x,y,c,r=15)=>`<path d="M${x-r} ${y-r}L${x+r} ${y+r}M${x+r} ${y-r}L${x-r} ${y+r}" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`
+function lift(x,ok,label){return `<rect x="${x-34}" y="340" width="68" height="110" rx="6" fill="${ok?"#dce9f5":"#f7dccf"}" stroke="${ok?B:O}" stroke-width="4"/>`+
+ (ok?`<path d="M${x} 362v66M${x-13} 376l13-14 13 14M${x-13} 414l13 14 13-14" stroke="${B}" stroke-width="5" fill="none"/>`:X(x,395,O,18))+T(x,482,label,`font-weight="700"`)}
+function trip(k){ // k: how far the rider gets
+ const rider=(x,y)=>`<circle cx="${x}" cy="${y}" r="17" fill="${B}" stroke="#fff" stroke-width="4"/>`
+ return `<path d="M110 300H1170M110 500H1170" stroke="#cfc9ba" stroke-width="3"/>`+T(110,285,"Street",`text-anchor="start" style="text-anchor:start"`)+T(110,540,"Platform",`style="text-anchor:start"`)
+ +`<path d="M330 510H960" stroke="${G}" stroke-width="12" stroke-linecap="round"/>`+T(640,558,"The train runs normally")
+ +lift(330,true,"")+lift(960,k<3,"")+T(330,330,"Working")+T(960,330,k<3?"Working":"Out of service",k<3?"":`font-weight="700"`)
+ +rider(...[[250,300],[330,470],[640,510],[900,510]][Math.min(k,3)])+(k>=3?T(960,250,"Home is up there. There is no way up.",`font-weight="700"`):"")}
+function city(mode){const st=D.stations,xs=st.map(s=>s.x),ys=st.map(s=>s.y),zoom=mode==2,y0=zoom?40.69:40.565,y1=zoom?40.825:40.905,k=600/(y1-y0),cx=zoom?-73.912:-73.915,c=Math.cos(40.73*Math.PI/180)
+ const P=s=>[(zoom?930:890)+(s.x-cx)*k*c,12+(y1-s.y)*k],by=Object.fromEntries(st.map(s=>[s.id,s]))
+ let o=D.lines.map(l=>`<polyline points="${l.stations.map(i=>P(by[i]).map(v=>v.toFixed(1))).join(" ")}" fill="none" stroke="#c9c3b3" stroke-width="2"/>`).join("")
+ for(const s of st){const[x,y]=P(s),c=mode==1?({documented:B,unknown:"#fff",none:"#b9b3a4",proposed:"#b9b3a4"})[s.step_free]:"#d9d3c5";o+=`<circle cx="${x}" cy="${y}" r="${mode==1?4.6:3}" fill="${c}" stroke="${s.step_free=="unknown"&&mode==1?I:"none"}" stroke-width="1.4"/>`}
+ if(mode==2)D.top.forEach((t,i)=>{const[x,y]=P(by[t.station]);o+=`<circle cx="${x}" cy="${y}" r="12" fill="${B}" stroke="#fffdf8" stroke-width="2"/><text x="${x}" y="${y+5}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">${i+1}</text>`})
+ return svg(0,0,zoom?`<clipPath id="c"><rect x="600" y="0" width="680" height="624"/></clipPath><g clip-path="url(#c)">${o}</g>`:o)}
+const bars=(rows,max)=>rows.map(([n,v,a])=>`<div class="bar"><span>${n}</span><div class="track"><div class="fill ${a?"a":""}" style="width:${Math.max(2,v/max*620)}px"></div><b class="v">${f(v)}</b></div></div>`).join("")
+const scenes={
+ trip:k=>S.innerHTML=`<h1>${k<3?"A step-free subway trip":"One broken elevator, whole trip lost"}</h1>`+(document.body.insertAdjacentHTML("afterbegin",svg(0,0,trip(k))),""),
+ ask:()=>S.innerHTML=`<h1 style="margin-top:120px;font-size:66px">If you can only fix a few elevators,<br>which ones give the most people<br>their journeys back?</h1><p style="font-size:34px;margin-top:40px">That is the question AccessWorks answers.</p>`,
+ pair:k=>S.innerHTML=`<h1>Some elevators only help together</h1>`+(document.body.insertAdjacentHTML("afterbegin",svg(0,0,
+   `<path d="M90 240H620M90 390H620M90 540H620" stroke="#cfc9ba" stroke-width="3"/>`+T(92,228,"Street",`style="text-anchor:start"`)+T(92,378,"Ticket hall",`style="text-anchor:start"`)+T(92,528,"Platform",`style="text-anchor:start"`)
+   +[[330,240,k!=2&&k>0],[480,390,k>1]].map(([x,y,ok],i)=>`<rect x="${x-32}" y="${y+8}" width="64" height="134" rx="6" fill="${ok?"#dce9f5":"#f7dccf"}" stroke="${ok?B:O}" stroke-width="4"/>`+(ok?`<path d="M${x} ${y+40}v70M${x-13} ${y+54}l13-14 13 14M${x-13} ${y+96}l13 14 13-14" stroke="${B}" stroke-width="5" fill="none"/>`:X(x,y+75,O,17))+T(x+78,y+84,"AB"[i],`font-weight="700"`)).join("")
+   +[["Fix A only",k>=1,"0 journeys"],["Fix B only",k>=2,"0 journeys"],["Fix A and B",k>=3,"all of them"]].map(([a,s,v],i)=>s?`<text x="730" y="${270+i*90}" font-size="34" fill="${I}">${a}</text><text x="1200" y="${270+i*90}" font-size="34" font-weight="700" text-anchor="end" fill="${i==2?B:O}">${v}</text>`:"").join(""))),""),
+ gap:()=>S.innerHTML=`<h1>Planning elevators in groups matters<br>when building new ones</h1><p>Share of the best possible result, average of ${D.gap.cases} small test cases</p>`+[["One elevator at a time",1-D.gap.greedy_single.mean_gap],["AccessWorks, in groups",1-D.gap.greedy_bundle.mean_gap,1]].map(([n,v,a])=>`<div class="bar"><span>${n}</span><div class="track"><div class="fill ${a?"a":""}" style="width:${v*620}px"></div><b class="v">${(v*100).toFixed(0)}%</b></div></div>`).join("")+`<p><small>For repairs, both ways gave the same answer in every made-up case.</small></p>`,
+ map:()=>{document.body.insertAdjacentHTML("afterbegin",city(1));S.innerHTML=`<h1 style="width:520px">New York,<br>8 to 9 a.m.</h1><p style="width:470px"><b style="color:${B}">●</b> step-free on record<br><b style="color:#8d8778">●</b> stairs only<br>○ records missing or unclear</p><p style="width:470px"><b>${Math.round(100*D.riders.accessible/D.total)}%</b> of riders' trips could be made step-free with every elevator working.</p>`},
+ picks:()=>{document.body.insertAdjacentHTML("afterbegin",city(2));S.innerHTML=`<h1 style="width:540px;font-size:42px">Which elevators mattered most, 5 Oct to 25 Nov</h1><ol style="width:480px">${D.top.map(t=>`<li>${t.name}</li>`).join("")}</ol>`},
+ result:()=>S.innerHTML=`<h1>Then tested on later weeks it had not seen</h1><p>Trips restored if ${D.k} elevators had kept working, weekday mornings,<br>30 Nov to 30 Dec 2026</p>`+bars(D.bars,Math.max(...D.bars.map(b=>b[1]))),
+ fresh:()=>S.innerHTML=`<h1>Only failures that began after it chose</h1><p>Trips restored, same ten picks, same mornings.<br>Fixing every broken elevator would have restored ${f(D.fresh_all)}.</p>`+bars(D.fresh,Math.max(...D.fresh.map(b=>b[1]))),
+ limits:()=>S.innerHTML=`<h1>What it cannot tell you yet</h1><ul><li>It counts all riders. That is only a stand-in for disabled riders.</li><li>New York: one morning hour, one month's ridership, three months of outages.</li><li>Station layouts come from records. <b>Nobody has checked them on site.</b></li><li>A planning tool, <b>not travel advice.</b></li></ul>`,
+ end:()=>S.innerHTML=`<h1 style="font-size:84px;margin-top:140px">AccessWorks</h1><p style="font-size:36px">Fix the elevators that open the most journeys.</p><p><small>Data: MTA and data.ny.gov, Transit Lab (CC BY 4.0), Data Clinic (Apache-2.0). None of them endorse this.</small></p>`}
+const q=new URLSearchParams(location.hash.slice(1));scenes[q.get("s")](+q.get("k")||0)
+document.getElementById("cap").textContent=q.get("c");const t=document.getElementById("tag");t.textContent=q.get("t")||"";if(!q.get("t"))t.remove()
+</script>

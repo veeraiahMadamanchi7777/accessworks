@@ -76,13 +76,16 @@ def random_mean(problem: Problem, budget, draws=200, seed=0) -> Value:
     rng = random.Random(seed)
     if draws <= 0:
         return Value(0.0, 0.0)
-    restored = 0.0
-    minutes = 0.0
-    base = list(problem.candidates)
+    drawn = []
     for _ in range(draws):
-        order = list(base)
+        order = list(problem.candidates)
         rng.shuffle(order)
-        plan = _walk(problem, budget, order, "random")
-        restored += plan.value.restored
-        minutes += plan.value.minutes_saved
-    return Value(restored / draws, minutes / draws)
+        chosen, remaining = [], float(budget)
+        for elev in order:
+            if problem.costs[elev] <= remaining:
+                chosen.append(elev)
+                remaining -= problem.costs[elev]
+        drawn.append(chosen)
+    problem.prepare(drawn)
+    values = [problem.value(chosen) for chosen in drawn]
+    return Value(sum(v.restored for v in values) / draws, sum(v.minutes_saved for v in values) / draws)

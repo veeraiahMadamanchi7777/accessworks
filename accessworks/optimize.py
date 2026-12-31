@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import multiprocessing
 from datetime import date, datetime, timedelta
 from typing import NamedTuple
 
@@ -75,8 +76,19 @@ def _covers(outage, instant: datetime) -> bool:
     return instant < outage.end
 
 
+_shared = None  # the Problem that worker processes copy when they start
+
+
+def _score_slot(job):
+    index, sets = job
+    return [_shared._slot_value(index, repaired) for repaired in sets]
+
+
 class Problem:
-    def __init__(self, router: Router, slots, costs=None):
+    def __init__(self, router: Router, slots, costs=None, workers=1):
+        """`workers` above 1 scores sets in that many processes. The answers are the same, only sooner."""
+        self.workers = workers
+        self._pool = None
         self.router = router
         self.net = router.net
         self.slots = list(slots)
@@ -127,6 +139,26 @@ class Problem:
         value = Value(restored, minutes)
         self._slot_cache[key] = value
         return value
+
+    def prepare(self, sets) -> None:
+        """Score many sets at once in the worker processes, so that value() finds them ready."""
+        if self.workers < 2:
+            return
+        jobs = []
+        for i, slot in enumerate(self.slots):
+            todo = {part for R in sets if (part := frozenset(R) & slot.state) and (i, part) not in self._slot_cache}
+            # Larger sets last: each can start from the arrival times of a smaller one.
+            jobs.append((i, sorted(todo, key=lambda part: (len(part), sorted(part)))))
+        jobs = sorted((j for j in jobs if j[1]), key=lambda j: -len(j[1]))
+        if sum(len(j[1]) for j in jobs) < 2 * self.workers:
+            return
+        if self._pool is None:
+            global _shared
+            _shared = self
+            self._pool = multiprocessing.get_context("fork").Pool(self.workers)
+            _shared = None
+        for (i, parts), values in zip(jobs, self._pool.map(_score_slot, jobs, chunksize=1)):
+            self._slot_cache.update({(i, part): value for part, value in zip(parts, values)})
 
     def value(self, R) -> Value:
         key = frozenset(R)
@@ -284,6 +316,7 @@ class Problem:
         remaining_budget = float(budget)
         leftover = list(self.candidates)
         while leftover:
+            self.prepare([frozenset(chosen) | {e} for e in leftover if self.costs[e] <= remaining_budget])
             best = None
             for elev in leftover:
                 cost = self.costs[elev]
@@ -361,6 +394,7 @@ class Problem:
                 bundles.sort(key=lambda row: row[1] / row[2] if row[2] else row[1], reverse=True)
                 room = max(0, 150 - len(singles))
                 options = singles + bundles[:room]
+            self.prepare([chosen_set | group for group, _, _ in options])
             best = None
             for group, weight, cost in options:
                 gain = self._gain(chosen_set, group)

@@ -10,6 +10,7 @@ This file is the contract. Tests in `tests/` enforce it. Python 3.12+, standard 
 | Key | Contents |
 |---|---|
 | `name`, `made_up` | `made_up: true` must be shown on every output |
+| `notes` | optional list of plain caveats, shown on every report |
 | `settings` | `change_seconds` (default 60), `max_journey_minutes` (default 180) |
 | `stations` | `id, name, x, y` |
 | `nodes` | `id, station, kind` (`street`, `mezzanine`, `platform`), optional `label`. Each travel direction may have its own platform; an island platform is one node used by both |
@@ -179,6 +180,7 @@ numbers missing from the source (EL787 and EL788: New Dorp, by their notes); oth
 anything else is a mezzanine. An elevator is a machine with landings (its neighbours): link every pair of its landings
 (90 s). Edges between two non-elevator places are `level` links, 60 s, `inferred`. Elevator links are `documented` when the
 inventory fields name the same landings (street, any mezzanine, platform; compared as a set), else `inferred`.
+Where the inventory sends an elevator to one direction and the graph to the other, that link is `unknown`.
 A graph elevator that is no longer a current elevator contributes nothing. One `station_name` may cover several
 complexes: an edge belongs to the complex of its elevator; other edges to the complex their places already belong to
 if unique, else they are dropped and counted. Each graph platform is one node `<complex>:<pid>`.
@@ -196,8 +198,11 @@ step-free (`LOCAL_ONLY`: 86 St on Lexington Av), express trains get a separate s
 left side is the street if it names neither. If the notes give fewer than two landings use the fields; if both agree (mezzanine 1 and 2
 count as the same thing) or there are no usable notes, `documented`; if they disagree use the notes, `inferred`, with the
 mezzanine the fields mark (else mezzanine 1). Link every pair of landings, 90 s. The platform landing means the N, S or both platform
-nodes per `elevator_direction_serviced` (Northbound, Southbound, Both). Direction missing: those links are kind `unknown`,
-naming the elevator. An elevator whose platform landing serves both directions implies one island: N-S `level` link, 30 s,
+nodes per `elevator_direction_serviced` (Northbound, Southbound, Both), checked against the notes ("to Manhattan-bound
+platform", "Uptown platform"). "Both" often describes the station rather than the platform and would invent a backup
+elevator: where the notes name exactly one direction they win (`inferred`), except at the end of a line. Direction missing, or
+the field and the notes naming opposite directions: those links are kind `unknown`, naming the elevator. 34 St-Penn Station on
+7 Av (stop 128) has one stop id for separate local and express platforms: `LINE_GROUPS` and `ELEVATOR_GROUP` split it. An elevator whose platform landing serves both directions implies one island: N-S `level` link, 30 s,
 `inferred`.
 Nodes: `<mrn>.street`, `<mrn>.mezzanine`, `<mrn>.mezzanine2`, platforms `<gtfs_stop_id>N` / `S`.
 
@@ -230,7 +235,7 @@ python3 -m accessworks impact NETWORK --out A1,A2
 python3 -m accessworks replay NETWORK --from 2030-01-01 --to 2030-01-10 --budget 4 --outdir out/ [--weekdays]
 python3 -m accessworks nyc FOLDER --date 2026-11-04 --hours 8 --out out/nyc.json
 ```
-`replay` writes `plan.json`, `plan.csv` and a self-contained `index.html`. Errors a user can cause print one plain line and exit 2.
+`replay` traces each step's new rows once and reuses them for smaller budgets with the same choices. `replay` writes `plan.json`, `plan.csv` and a self-contained `index.html`. Errors a user can cause print one plain line and exit 2.
 
 ```python
 from accessworks.report import build_report, write_report

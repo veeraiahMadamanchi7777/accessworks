@@ -5,6 +5,7 @@ import unittest
 
 from accessworks.model import network_from_dict
 from accessworks.router import Router
+from fixtures.gridport import make_city, periods
 from tests.oracle import Oracle, best_set
 from tests.smallnets import make, random_state
 
@@ -32,6 +33,23 @@ class Routing(unittest.TestCase):
                     seen[want[0]] += 1
                     self.assertEqual((res.status[d["id"]], res.minutes[d["id"]]), want, (seed, d["id"], sorted(s)))
         self.assertGreater(min(seen.values()), 200, seen)  # the test must exercise every status
+
+    def test_answers_do_not_depend_on_what_was_asked_before(self):
+        # The router reuses arrival times from states with more elevators out; a fresh router cannot.
+        nets = [(make(seed), 6, 6) for seed in range(60)] + [(make_city(seed), 30, 8) for seed in (300, 301, 302)]
+        changed = 0
+        for raw, most, steps in nets:
+            r, net = random.Random(1), network_from_dict(raw)
+            ids = sorted(e["id"] for e in raw["elevators"])
+            state, warm = frozenset(r.sample(ids, min(most, len(ids)))), Router(net)
+            before = warm.evaluate(state).arrive.tolist()
+            for _ in range(steps):
+                state -= frozenset(r.sample(sorted(state), min(len(state), r.choice((1, 1, 2)))))
+                got = warm.evaluate(state).arrive.tolist()
+                self.assertEqual(got, Router(net).evaluate(state).arrive.tolist())
+                changed += got != before
+                before = got
+        self.assertGreater(changed, 40)
 
     def test_repair_never_makes_any_journey_worse(self):
         order = {"impossible": 0, "unknown": 1, "accessible": 2}
@@ -156,6 +174,18 @@ class Optimizing(unittest.TestCase):
         for seed, raw, states, cands, p in self.problems(range(60)):
             for R in (cands, cands[::2], cands[1::2]):
                 self.assertAlmostEqual(sum(x["restored"] for x in p.rows(R)), p.value(R).restored)
+
+    def test_worker_processes_change_nothing(self):
+        from accessworks.baselines import random_mean
+        from accessworks.optimize import Problem
+        from accessworks.replay import build_slots
+        net = network_from_dict(make_city(300))
+        slots = build_slots(net, periods()[0][:20])
+        one, many = Problem(Router(net), slots), Problem(Router(net), slots, workers=2)
+        self.assertEqual(many.greedy_bundle(3), one.greedy_bundle(3))
+        self.assertEqual(random_mean(many, 3, 20), random_mean(one, 3, 20))
+        self.assertIsNotNone(many._pool)
+        many._pool.terminate()
 
     def test_steps_sum_to_the_total(self):
         for seed, raw, states, cands, p in self.problems(range(40)):

@@ -37,7 +37,7 @@ def main():
     raw, report = build(ROOT / "data" / "nyc", date(2026, 11, 4), hours=(8,), departures_per_hour=1)
     net = network_from_dict(raw)
     router = Router(net)
-    train, test = (Problem(router, build_slots(net, weekdays(p))) for p in (CHOOSE, SCORE))
+    train, test = (Problem(router, build_slots(net, weekdays(p)), workers=4) for p in (CHOOSE, SCORE))
     names = {s.id: s.name for s in net.stations}
     label = {e.id: f"{names[e.station]}: {e.label}" for e in net.elevators}
     base = router.evaluate(net.baseline_state)
@@ -55,9 +55,12 @@ def main():
         plans = {"accessworks": train.greedy_bundle(k).chosen}
         for f in (busiest_station, longest_outage, hours_times_riders):
             plans[f.__name__] = f(train, k).chosen
-        score = {m: test.value(R).restored for m, R in plans.items()}
         rand = random.Random(1)
-        score["random"] = statistics.mean(test.value(rand.sample(train.candidates, k)).restored for _ in range(20))
+        draws = [rand.sample(train.candidates, k) for _ in range(20)]
+        test.prepare([*plans.values(), *draws])
+        train.prepare(plans.values())
+        score = {m: test.value(R).restored for m, R in plans.items()}
+        score["random"] = statistics.mean(test.value(R).restored for R in draws)
         out["budgets"][k] = dict(restored_in_score_period=score, chosen=plans,
                                  restored_in_choose_period={m: train.value(R).restored for m, R in plans.items()})
         print(k, {m: round(v) for m, v in score.items()}, round(time.time() - t0), flush=True)

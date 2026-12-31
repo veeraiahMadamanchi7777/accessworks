@@ -1,0 +1,465 @@
+{
+ "source": "New York, one weekday morning hour",
+ "choose": [
+  "2026-10-05",
+  "2026-11-25"
+ ],
+ "score": [
+  "2026-11-30",
+  "2026-12-30"
+ ],
+ "choose_days": 35,
+ "score_days": 21,
+ "riders_per_morning": {
+  "impossible": 304208,
+  "unknown": 28598,
+  "accessible": 135694
+ },
+ "candidates": 133,
+ "loader": {
+  "service_date": "2026-11-04",
+  "hours": [
+   8
+  ],
+  "departures_per_hour": 1,
+  "window_minutes": 180,
+  "member_stations": 496,
+  "complexes": 445,
+  "elevators_ignored": 369,
+  "elevators_missing_station": 0,
+  "elevators_kept": 390,
+  "zero_time_stops_removed": 0,
+  "paths_file": true,
+  "graph_edges_dropped": 46,
+  "complexes_using_graph": 87,
+  "complexes_using_inventory": 358,
+  "elevators_direction_from_notes": 9,
+  "elevators_notes_disagree": 31,
+  "elevators_direction_conflict": 2,
+  "elevators_notes_unused": 7,
+  "complex_street_joins": 15,
+  "train_labels_ignored": 34,
+  "graph_links_doubted": 2,
+  "stairs_only_platforms": 653,
+  "stops_not_in_graph": 84,
+  "unknown_access_links": 78,
+  "ramps_inferred": 16,
+  "elevator_links_doubted_by_flag": 2,
+  "trips_kept": 1923,
+  "trips_outside_window": 6575,
+  "riders_same_complex_dropped": 0.0,
+  "riders_unknown_complex_dropped": 0.0,
+  "od_rows_other_hour": 0,
+  "demand_records": 87398,
+  "outages_unknown_elevator": 223,
+  "outages_rows_skipped": 27262,
+  "outages_end_not_after_start": 0,
+  "outages_kept": 3818,
+  "availability_rows": 4940,
+  "availability_note": "monthly totals cannot be replayed",
+  "stations": 445,
+  "nodes": 1571,
+  "links": 1211,
+  "elevators": 390
+ },
+ "budgets": {
+  "5": {
+   "restored_in_score_period": {
+    "accessworks": 94274.8718,
+    "busiest_station": 0.0,
+    "longest_outage": 44804.25940000001,
+    "hours_times_riders": 44804.25940000001,
+    "random": 4110.632395
+   },
+   "chosen": {
+    "accessworks": [
+     "EL225",
+     "EL234",
+     "EL268X",
+     "EL296",
+     "EL414"
+    ],
+    "busiest_station": [
+     "EL231X",
+     "EL244",
+     "EL290X",
+     "EL291X",
+     "EL296"
+    ],
+    "longest_outage": [
+     "EL135",
+     "EL290X",
+     "EL306",
+     "EL307",
+     "EL414"
+    ],
+    "hours_times_riders": [
+     "EL22X",
+     "EL290X",
+     "EL307",
+     "EL414",
+     "EL729X"
+    ]
+   },
+   "restored_in_choose_period": {
+    "accessworks": 213069.80079999997,
+    "busiest_station": 19715.4316,
+    "longest_outage": 104434.99000000005,
+    "hours_times_riders": 104434.99000000005
+   }
+  },
+  "10": {
+   "restored_in_score_period": {
+    "accessworks": 112376.04290000001,
+    "busiest_station": 0.0,
+    "longest_outage": 45381.65210000001,
+    "hours_times_riders": 44804.25940000001,
+    "random": 11712.876945
+   },
+   "chosen": {
+    "accessworks": [
+     "EL130",
+     "EL207X",
+     "EL213",
+     "EL225",
+     "EL234",
+     "EL268X",
+     "EL296",
+     "EL393",
+     "EL414",
+     "EL437"
+    ],
+    "busiest_station": [
+     "EL231X",
+     "EL244",
+     "EL290X",
+     "EL291X",
+     "EL296",
+     "EL716",
+     "EL717X",
+     "EL719",
+     "EL728X",
+     "EL729X"
+    ],
+    "longest_outage": [
+     "EL132",
+     "EL135",
+     "EL22X",
+     "EL290X",
+     "EL306",
+     "EL307",
+     "EL393",
+     "EL414",
+     "EL701",
+     "EL729X"
+    ],
+    "hours_times_riders": [
+     "EL135",
+     "EL225",
+     "EL22X",
+     "EL244",
+     "EL290X",
+     "EL306",
+     "EL307",
+     "EL414",
+     "EL717X",
+     "EL729X"
+    ]
+   },
+   "restored_in_choose_period": {
+    "accessworks": 249730.5310999999,
+    "busiest_station": 19715.4316,
+    "longest_outage": 110719.23040000003,
+    "hours_times_riders": 159969.65290000004
+   }
+  },
+  "20": {
+   "restored_in_score_period": {
+    "accessworks": 117447.24590000001,
+    "busiest_station": 6458.481600000001,
+    "longest_outage": 90332.21020000002,
+    "hours_times_riders": 94274.8718,
+    "random": 20051.564195
+   },
+   "chosen": {
+    "accessworks": [
+     "EL124",
+     "EL130",
+     "EL131",
+     "EL148",
+     "EL207X",
+     "EL213",
+     "EL225",
+     "EL234",
+     "EL250",
+     "EL259",
+     "EL268X",
+     "EL296",
+     "EL393",
+     "EL396",
+     "EL414",
+     "EL415X",
+     "EL425",
+     "EL434",
+     "EL437",
+     "EL706"
+    ],
+    "busiest_station": [
+     "EL16X",
+     "EL213",
+     "EL215",
+     "EL225",
+     "EL226",
+     "EL227",
+     "EL22X",
+     "EL231X",
+     "EL234",
+     "EL244",
+     "EL245",
+     "EL290X",
+     "EL291X",
+     "EL296",
+     "EL716",
+     "EL717X",
+     "EL719",
+     "EL720",
+     "EL728X",
+     "EL729X"
+    ],
+    "longest_outage": [
+     "EL129",
+     "EL12X",
+     "EL130",
+     "EL132",
+     "EL135",
+     "EL148",
+     "EL16X",
+     "EL198",
+     "EL225",
+     "EL22X",
+     "EL268X",
+     "EL290X",
+     "EL306",
+     "EL307",
+     "EL393",
+     "EL414",
+     "EL449X",
+     "EL701",
+     "EL717X",
+     "EL729X"
+    ],
+    "hours_times_riders": [
+     "EL12X",
+     "EL132",
+     "EL135",
+     "EL16X",
+     "EL225",
+     "EL226",
+     "EL22X",
+     "EL231X",
+     "EL234",
+     "EL244",
+     "EL268X",
+     "EL290X",
+     "EL291X",
+     "EL296",
+     "EL306",
+     "EL307",
+     "EL414",
+     "EL717X",
+     "EL728X",
+     "EL729X"
+    ]
+   },
+   "restored_in_choose_period": {
+    "accessworks": 286125.0233999999,
+    "busiest_station": 97074.3634,
+    "longest_outage": 200380.55049999998,
+    "hours_times_riders": 213069.80079999997
+   }
+  }
+ },
+ "lost_in_score_period": 160563.2309,
+ "ranked": [
+  {
+   "elevators": [
+    "EL414"
+   ],
+   "what": [
+    "Flushing-Main St: East of Main St & Roosevelt Ave to Manhattan-bound platform."
+   ],
+   "restored_in_choose_period": 104434.99000000005
+  },
+  {
+   "elevators": [
+    "EL225"
+   ],
+   "what": [
+    "34 St-Penn Station: 34 St & 8th Ave (SE corner) to uptown C/E platform and access to rest of complex"
+   ],
+   "restored_in_choose_period": 55534.662899999996
+  },
+  {
+   "elevators": [
+    "EL296"
+   ],
+   "what": [
+    "Grand Central-42 St: 42 St & Lexington Av to mezzanine for 4/5/6/7 service in both directions"
+   ],
+   "restored_in_choose_period": 20215.097499999974
+  },
+  {
+   "elevators": [
+    "EL268X"
+   ],
+   "what": [
+    "49 St: 49 St & 7th Ave (NE corner) to uptown platform"
+   ],
+   "restored_in_choose_period": 20053.091199999966
+  },
+  {
+   "elevators": [
+    "EL234"
+   ],
+   "what": [
+    "47-50 Sts-Rockefeller Ctr: 49 St & 6th Ave (NW corner) to mezzanine for service in both directions."
+   ],
+   "restored_in_choose_period": 12831.959199999983
+  },
+  {
+   "elevators": [
+    "EL213"
+   ],
+   "what": [
+    "34 St-Herald Sq: 6th Ave & 34 St entrance (SW corner) to mezzanine for service in both directions on all lines"
+   ],
+   "restored_in_choose_period": 9798.321800000005
+  },
+  {
+   "elevators": [
+    "EL130"
+   ],
+   "what": [
+    "3 Av-149 St: Melrose Ave & 149 St (NW corner) to Manhattan-bound platform"
+   ],
+   "restored_in_choose_period": 9594.320499999973
+  },
+  {
+   "elevators": [
+    "EL393"
+   ],
+   "what": [
+    "Flushing Av: Flushing Ave & Broadway (SE corner) to mezzanine for service in both directions"
+   ],
+   "restored_in_choose_period": 6319.071100000001
+  },
+  {
+   "elevators": [
+    "EL437"
+   ],
+   "what": [
+    "Forest Hills-71 Av: South side of Queens Blvd (between 70 Rd & 71 Ave) to mezzanine for service in both directions"
+   ],
+   "restored_in_choose_period": 5508.53409999999
+  },
+  {
+   "elevators": [
+    "EL207X"
+   ],
+   "what": [
+    "50 St: 49 St and 8th Ave (NW corner) to downtown C and access to downtown E"
+   ],
+   "restored_in_choose_period": 5440.482799999969
+  },
+  {
+   "elevators": [
+    "EL396"
+   ],
+   "what": [
+    "Myrtle-Wyckoff Avs: Gates Ave & Wyckoff Ave (SE corner) to mezzanines for L and M service in both directions"
+   ],
+   "restored_in_choose_period": 4996.112100000028
+  },
+  {
+   "elevators": [
+    "EL131"
+   ],
+   "what": [
+    "161 St-Yankee Stadium: 161 St & River Ave (NE corner) to mezzanine to reach 4/B/D service in both directions"
+   ],
+   "restored_in_choose_period": 4628.492299999954
+  },
+  {
+   "elevators": [
+    "EL434"
+   ],
+   "what": [
+    "Kew Gardens-Union Tpke: Kew Gardens Rd & Union Tpke (SW corner) to mezzanine for service in both directions"
+   ],
+   "restored_in_choose_period": 4376.439000000042
+  },
+  {
+   "elevators": [
+    "EL259"
+   ],
+   "what": [
+    "72 St: mezzanine to platform for service in both directions"
+   ],
+   "restored_in_choose_period": 3878.3817999999737
+  },
+  {
+   "elevators": [
+    "EL250"
+   ],
+   "what": [
+    "86 St: 86 St & 2nd Ave (SW corner)  to mezzanine for service in both directions"
+   ],
+   "restored_in_choose_period": 3861.0362000000314
+  },
+  {
+   "elevators": [
+    "EL706"
+   ],
+   "what": [
+    "Jay St-MetroTech: Jay St & Willoughby St (NW corner) to mezzanine for A/C/F/R service in both directions"
+   ],
+   "restored_in_choose_period": 3583.65969999996
+  },
+  {
+   "elevators": [
+    "EL415X"
+   ],
+   "what": [
+    "61 St-Woodside: Roosevelt Ave & 61 St (NE corner) to mezzanine for LIRR and 7 service in both directions"
+   ],
+   "restored_in_choose_period": 3474.8503999999957
+  },
+  {
+   "elevators": [
+    "EL148"
+   ],
+   "what": [
+    "Inwood-207 St: 207 St & Broadway (NW corner) to mezzanine for Downtown and Brooklyn-bound service."
+   ],
+   "restored_in_choose_period": 2940.7284999999683
+  },
+  {
+   "elevators": [
+    "EL425"
+   ],
+   "what": [
+    "Junction Blvd: Roosevelt Av & Junction Blvd (NE corner) to mezz and overpass for 7 in both directions."
+   ],
+   "restored_in_choose_period": 2667.7311000000336
+  },
+  {
+   "elevators": [
+    "EL124"
+   ],
+   "what": [
+    "175 St: Mezzanine to platform for service in both directions."
+   ],
+   "restored_in_choose_period": 1987.0611999999965
+  }
+ ]
+}

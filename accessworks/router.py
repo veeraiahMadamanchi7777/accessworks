@@ -7,7 +7,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from accessworks.model import Network
-from accessworks.paths import INF, WalkTables, build_walks
+from accessworks.paths import INF, Components, WalkTables
 
 
 @dataclass
@@ -79,13 +79,20 @@ class Result:
 
 
 class Router:
+    ALIGHTS_KEPT = 200_000_000  # bytes of arrival tables kept as starting points for nearby states
     WALKS_KEPT = 8  # walk tables are large; results are small and all kept
+    SCANS_KEPT = 500  # about one New York state's worth of origins
 
     def __init__(self, net: Network):
         self.net = net
         self._eval_cache: dict[frozenset[str], Result] = {}
         self._walk_cache: dict[tuple[frozenset[str], bool], WalkTables] = {}
+        self._scans: dict[tuple, tuple] = {}
+        self._components = Components(net)
+        self._alights: dict[frozenset[str], np.ndarray] = {}  # state -> arrival table; least recently used first
         self._hops: _HopTable | None = None
+        self._columns: tuple | None = None  # how demand records map onto origins, times and destinations
+        self._leaving: dict[int, list] | None = None
         self._plat_index: dict[str, int] | None = None
         self._street_nodes_of = {}
         for node in net.nodes:
@@ -100,7 +107,7 @@ class Router:
         key = (state, optimistic)
         cached = self._walk_cache.get(key)
         if cached is None:
-            cached = build_walks(self.net, state, optimistic)
+            cached = self._components.walks(state, optimistic)
             while len(self._walk_cache) >= self.WALKS_KEPT:
                 self._walk_cache.pop(next(iter(self._walk_cache)))
             self._walk_cache[key] = cached
@@ -129,23 +136,111 @@ class Router:
             return out
         walks = self._walks(state, optimistic)
         hops = self._hop_table(walks)
-        col_index: dict[tuple[str, int], int] = {}
-        for d in demand:
-            col_index.setdefault((d.origin, d.depart), len(col_index))
+        if self._columns is None:
+            col_index: dict[tuple[str, int], int] = {}
+            for d in demand:
+                col_index.setdefault((d.origin, d.depart), len(col_index))
+            order = {s: i for i, s in enumerate(self._street_nodes_of)}
+            self._columns = (col_index, order, np.array([col_index[d.origin, d.depart] for d in demand]),
+                             np.array([order.get(d.destination, -1) for d in demand]))
+        col_index, order, column_of, row_of = self._columns
         n_cols, n_plat = len(col_index), len(walks.platforms)
-        change = np.int32(self.net.settings.change_seconds)
         departs = np.array([dep for _, dep in col_index], dtype=np.int32)
         limits = departs + np.int32(self.net.settings.max_journey_minutes * 60)
-
-        walk_ready = np.full((n_plat, n_cols), INF, dtype=np.int32)
-        alight = np.full((n_plat, n_cols), INF, dtype=np.int32)
         streets = {s: [walks.street_index[n] for n in ids] for s, ids in self._street_nodes_of.items()}
+        station_of = {i: s for s, own in streets.items() for i in own}
+        ready = np.full((n_plat, n_cols), INF, dtype=np.int32)  # when each platform can be reached without a train
         for (origin, dep), c in col_index.items():
             if streets.get(origin):
-                walk_ready[:, c] = np.minimum(dep + walks.street_plat[streets[origin]].min(axis=0), INF)
+                ready[:, c] = np.minimum(dep + walks.street_plat[streets[origin]].min(axis=0), INF)
+        near = None if optimistic else self._closest(state)
+        if near is None:
+            alight = self._scan(walks, hops, ready, departs, limits)
+        else:
+            old_state, kept = near
+            alight = kept.copy()
+            starts, onward = self._components.shorter(old_state, state)
+            origins = {station_of[i] for i in starts}
+            stale = self._improved_by_walks(onward, alight, limits)
+            stale |= np.array([origin in origins for origin, _ in col_index], dtype=bool)
+            stale = np.flatnonzero(stale)
+            if stale.size:
+                alight[:, stale] = self._scan(walks, hops, ready[:, stale], departs[stale], limits[stale])
+        if not optimistic:
+            self._alights[state] = alight
+            while len(self._alights) > max(2, self.ALIGHTS_KEPT // max(alight.nbytes, 1)):
+                self._alights.pop(next(iter(self._alights)))
 
+        # best arrival at every station's streets, for every column
+        reach = np.full((len(streets), n_cols), INF, dtype=np.int32)
+        for s, i in order.items():
+            if n_plat:
+                exit_walk = walks.plat_street[:, streets[s]].min(axis=1)
+                p = np.flatnonzero(exit_walk < INF)
+                if p.size:
+                    reach[i] = (alight[p] + exit_walk[p][:, None]).min(axis=0)
+        for (origin, dep), c in col_index.items():
+            if streets.get(origin):
+                on_foot = walks.street_street[streets[origin]].min(axis=0)
+                for street in np.flatnonzero(on_foot < INF).tolist():
+                    i = order[station_of[street]]
+                    reach[i, c] = min(int(reach[i, c]), dep + int(on_foot[street]))
+        reach[reach > limits] = INF
+        known = row_of >= 0
+        out[known] = reach[row_of[known], column_of[known]]
+        return out
+
+    def _closest(self, state: frozenset[str]):
+        """The kept table for the state with the fewest extra elevators out, if any."""
+        best = min((k for k in self._alights if k > state), key=len, default=None)
+        if best is None:
+            return None
+        found = self._alights[best] = self._alights.pop(best)  # now the most recently used
+        return best, found
+
+    def _improved_by_walks(self, onward: dict, alight: np.ndarray, limits: np.ndarray) -> np.ndarray:
+        """Columns whose arrival times could get earlier through new or shorter walks between platforms.
+
+        `onward` gives, per platform walked to, the platforms walked from and the seconds.
+
+        Arrival times that no single trip can beat are the true earliest ones, so the other columns need no new scan.
+        """
+        stale = np.zeros(alight.shape[1], dtype=bool)
+        for q, walks in onward.items():
+            at_q = np.min([alight[p] + seconds for p, seconds in walks], axis=0)
+            for depart, stops, arrives in self._departures(q):
+                can = (at_q <= depart) & ~stale
+                if can.any():
+                    better = (arrives < alight[stops]) & (arrives <= limits)
+                    stale |= can & better.any(axis=0)
+        return stale
+
+    def _departures(self, platform: int):
+        """Trips leaving a platform: time, platforms still to come, and arrival times there as a column."""
+        if self._leaving is None:
+            self._leaving = {}
+            for trip in self.net.trips:
+                stops = [self._plat_index[x.platform] for x in trip.stops]
+                arrives = [x.arrive for x in trip.stops]
+                for i, x in enumerate(trip.stops[:-1]):
+                    self._leaving.setdefault(stops[i], []).append(
+                        (x.depart, np.array(stops[i + 1:]), np.array(arrives[i + 1:], dtype=np.int32)[:, None]))
+        return self._leaving.get(platform, ())
+
+    def _scan(self, walks, hops, ready, departs, limits) -> np.ndarray:
+        """Earliest arrival by train at every platform (rows) for every origin and departure time (columns)."""
+        n_plat, n_cols = ready.shape
+        change = np.int32(self.net.settings.change_seconds)
         start = int(np.searchsorted(hops.dep_time, departs.min(), side="left"))
         end = int(np.searchsorted(hops.dep_time, limits.max(), side="right"))
+        columns = (hops.dep_plat[start:end].tolist(), hops.arr_plat[start:end].tolist(),
+                   hops.dep_time[start:end].tolist(), hops.arr_time[start:end].tolist(), hops.trip[start:end].tolist())
+        if n_cols <= 12:  # plain loops beat numpy on narrow tables
+            near = walks.near()
+            out = [self._scan_one(near, columns, ready[:, c].tolist(), int(limits[c])) for c in range(n_cols)]
+            return np.array(out, dtype=np.int32).T
+        walk_ready = ready.copy()
+        alight = np.full((n_plat, n_cols), INF, dtype=np.int32)
         onboard: dict[int, np.ndarray] = {}
         # From each platform, only the few platforms that can be walked to are touched.
         near, away = [], []
@@ -155,9 +250,7 @@ class Router:
             q = q[q != p]
             near.append(q)
             away.append(row[q][:, None])
-        columns = zip(hops.dep_plat[start:end].tolist(), hops.arr_plat[start:end].tolist(),
-                      hops.dep_time[start:end].tolist(), hops.arr_time[start:end].tolist(), hops.trip[start:end].tolist())
-        for dep_p, arr_p, dt, at, trip in columns:
+        for dep_p, arr_p, dt, at, trip in zip(*columns):
             riding = (walk_ready[dep_p] <= dt) | (alight[dep_p] <= dt - change)
             before = onboard.get(trip)
             if before is not None:
@@ -171,26 +264,23 @@ class Router:
                 # `at` only applies to improved columns; the others get INF, which changes nothing.
                 then = np.where(improved, at, INF)
                 walk_ready[near[arr_p]] = np.minimum(walk_ready[near[arr_p]], then + away[arr_p])
+        return alight
 
-        # best arrival at every station's streets, for every column
-        reach = np.full((len(streets), n_cols), INF, dtype=np.int32)
-        order = {s: i for i, s in enumerate(streets)}
-        for s, i in order.items():
-            if n_plat:
-                exit_walk = walks.plat_street[:, streets[s]].min(axis=1)
-                p = np.flatnonzero(exit_walk < INF)
-                if p.size:
-                    reach[i] = (alight[p] + exit_walk[p][:, None]).min(axis=0)
-        for (origin, dep), c in col_index.items():
-            if streets.get(origin):
-                on_foot = walks.street_street[streets[origin]].min(axis=0)
-                for s, i in order.items():
-                    reach[i, c] = min(int(reach[i, c]), dep + int(on_foot[streets[s]].min()))
-        reach[reach > limits] = INF
-        for k, d in enumerate(demand):
-            if d.destination in order:
-                out[k] = reach[order[d.destination], col_index[d.origin, d.depart]]
-        return out
+    def _scan_one(self, near, columns, walk_ready: list[int], limit: int) -> list[int]:
+        change = self.net.settings.change_seconds
+        alight = [int(INF)] * len(walk_ready)
+        onboard = set()
+        for dep_p, arr_p, dt, at, trip in zip(*columns):
+            if trip not in onboard:
+                if walk_ready[dep_p] > dt and alight[dep_p] + change > dt:
+                    continue
+                onboard.add(trip)
+            if at < alight[arr_p] and at <= limit:
+                alight[arr_p] = at
+                for q, seconds in near[arr_p]:
+                    if at + seconds < walk_ready[q]:
+                        walk_ready[q] = at + seconds
+        return alight
 
     def trace(self, demand_id, state):
         key = frozenset(state)
@@ -203,104 +293,69 @@ class Router:
             raise AssertionError(f"{demand_id}: the traced route disagrees with the timetable scan")
         return built
 
-    def _trace_one(self, demand, state: frozenset[str], target: int):
+    def _scan_from(self, origin: str, depart: int, state: frozenset[str]):
+        """One rider's scan with parent pointers. Reused for every destination of the same origin, time and state."""
+        key = (origin, depart, state)
+        found = self._scans.get(key)
+        if found is not None:
+            return found
         walks = self._walks(state, optimistic=False)
         hops = self._hop_table(walks)
-        n_plat = len(walks.platforms)
-        n_trip = len(self.net.trips)
         change = self.net.settings.change_seconds
-        limit = demand.depart + self.net.settings.max_journey_minutes * 60
-        platforms = walks.platforms
-
-        walk_ready = [INF] * n_plat
-        alight = [INF] * n_plat
-        onboard = [False] * n_trip
-        # walk parent: ('origin', street, links) or ('alight', plat_index, links)
-        walk_parent: list[tuple | None] = [None] * n_plat
-        # alight parent: (trip_index, board_stop, alight_stop)
-        alight_parent: list[tuple | None] = [None] * n_plat
-        trip_board_stop = [-1] * n_trip
-        trip_board_via: list[str | None] = [None] * n_trip
-
-        origin_streets = [s for s in self._street_nodes_of.get(demand.origin, ()) if s in walks.street_index]
-        dest_streets = [s for s in self._street_nodes_of.get(demand.destination, ()) if s in walks.street_index]
-
-        best_dest = INF
-        dest_parent = None  # ('walk', street_o, street_d) or ('alight', plat, street_d)
-
-        for street in origin_streets:
-            si = walks.street_index[street]
-            for p, plat in enumerate(platforms):
-                dist = int(walks.street_plat[si, p])
-                if dist >= INF:
-                    continue
-                arrive = demand.depart + dist
+        limit = depart + self.net.settings.max_journey_minutes * 60
+        near = walks.near()
+        n = len(walks.platforms)
+        inf = int(INF)
+        walk_ready, alight = [inf] * n, [inf] * n
+        walk_parent: list[tuple | None] = [None] * n  # ("origin", street) or ("alight", platform), depart, arrive
+        alight_parent: list[tuple | None] = [None] * n  # trip, boarding stop, alighting stop
+        onboard: dict[int, tuple[int, str]] = {}  # trip -> boarding stop, "walk" or "stay"
+        for street in self._street_nodes_of.get(origin, ()):
+            row = walks.street_plat[walks.street_index[street]]
+            for p in np.flatnonzero(row < INF).tolist():
+                arrive = depart + int(row[p])
                 if arrive < walk_ready[p]:
                     walk_ready[p] = arrive
-                    seq = walks.path(street, plat) or ()
-                    walk_parent[p] = ("origin", street, seq, demand.depart, arrive)
-            for ds in dest_streets:
-                dist = int(walks.street_street[si, walks.street_index[ds]])
-                if dist >= INF:
+                    walk_parent[p] = ("origin", street, depart, arrive)
+        start = int(np.searchsorted(hops.dep_time, depart, side="left"))
+        end = int(np.searchsorted(hops.dep_time, limit, side="right"))
+        for dep_p, arr_p, dt, at, trip, a, b in zip(*(x[start:end].tolist() for x in (
+                hops.dep_plat, hops.arr_plat, hops.dep_time, hops.arr_time, hops.trip, hops.from_stop, hops.to_stop))):
+            if trip not in onboard:
+                if walk_ready[dep_p] <= dt:
+                    onboard[trip] = (a, "walk")
+                elif alight[dep_p] + change <= dt:
+                    onboard[trip] = (a, "stay")
+                else:
                     continue
-                arrive = demand.depart + dist
+            if at < alight[arr_p] and at <= limit:
+                alight[arr_p] = at
+                alight_parent[arr_p] = (trip, onboard[trip][0], b)
+                for q, seconds in near[arr_p]:
+                    if at + seconds < walk_ready[q]:
+                        walk_ready[q] = at + seconds
+                        walk_parent[q] = ("alight", arr_p, at, at + seconds)
+        while len(self._scans) >= self.SCANS_KEPT:
+            self._scans.pop(next(iter(self._scans)))
+        found = self._scans[key] = (walks, alight, walk_parent, alight_parent, onboard)
+        return found
+
+    def _trace_one(self, demand, state: frozenset[str], target: int):
+        walks, alight, walk_parent, alight_parent, onboard = self._scan_from(demand.origin, demand.depart, state)
+        platforms = walks.platforms
+        best_dest, dest_parent = int(INF), None
+        for ds in self._street_nodes_of.get(demand.destination, ()):
+            di = walks.street_index[ds]
+            for street in self._street_nodes_of.get(demand.origin, ()):
+                dist = int(walks.street_street[walks.street_index[street], di])
+                if dist < INF and demand.depart + dist < best_dest:
+                    best_dest = demand.depart + dist
+                    dest_parent = ("walk", street, ds, walks.path(street, ds) or (), demand.depart, best_dest)
+            for p in np.flatnonzero(walks.plat_street[:, di] < INF).tolist():
+                arrive = alight[p] + int(walks.plat_street[p, di])
                 if arrive < best_dest:
                     best_dest = arrive
-                    dest_parent = ("walk", street, ds, walks.path(street, ds) or (), demand.depart, arrive)
-
-        if hops.dep_time.size:
-            start = int(np.searchsorted(hops.dep_time, demand.depart, side="left"))
-            end = int(np.searchsorted(hops.dep_time, limit, side="right"))
-        else:
-            start = end = 0
-
-        for h in range(start, end):
-            dep_p = int(hops.dep_plat[h])
-            arr_p = int(hops.arr_plat[h])
-            dt = int(hops.dep_time[h])
-            at = int(hops.arr_time[h])
-            trip = int(hops.trip[h])
-            if dt > limit or at > limit:
-                continue
-            can_board = walk_ready[dep_p] <= dt or alight[dep_p] + change <= dt
-            if not onboard[trip] and can_board:
-                onboard[trip] = True
-                trip_board_stop[trip] = int(hops.from_stop[h])
-                if walk_ready[dep_p] <= dt:
-                    trip_board_via[trip] = "walk"
-                else:
-                    trip_board_via[trip] = "stay"
-            if not onboard[trip]:
-                continue
-            if at < alight[arr_p]:
-                alight[arr_p] = at
-                alight_parent[arr_p] = (trip, trip_board_stop[trip], int(hops.to_stop[h]))
-                for q in range(n_plat):
-                    if q == arr_p:
-                        continue
-                    dist = int(walks.plat_plat[arr_p, q])
-                    if dist >= INF:
-                        continue
-                    arrive_q = at + dist
-                    if arrive_q < walk_ready[q]:
-                        walk_ready[q] = arrive_q
-                        seq = walks.path(platforms[arr_p], platforms[q]) or ()
-                        walk_parent[q] = ("alight", arr_p, seq, at, arrive_q)
-                for ds in dest_streets:
-                    dist = int(walks.plat_street[arr_p, walks.street_index[ds]])
-                    if dist >= INF:
-                        continue
-                    arrive_d = at + dist
-                    if arrive_d < best_dest:
-                        best_dest = arrive_d
-                        dest_parent = (
-                            "alight",
-                            arr_p,
-                            ds,
-                            walks.path(platforms[arr_p], ds) or (),
-                            at,
-                            arrive_d,
-                        )
+                    dest_parent = ("alight", p, ds, walks.path(platforms[p], ds) or (), alight[p], arrive)
 
         if dest_parent is None or best_dest != target:
             return None
@@ -321,7 +376,7 @@ class Router:
             trip_i, board_stop, alight_stop = parent
             trip = self.net.trips[trip_i]
             board_plat = walks.plat_index[trip.stops[board_stop].platform]
-            reconstruct_board(board_plat, trip_board_via[trip_i], trip.stops[board_stop].depart)
+            reconstruct_board(board_plat, onboard[trip_i][1], trip.stops[board_stop].depart)
             legs.append(
                 {
                     "type": "ride",
@@ -342,12 +397,12 @@ class Router:
             if parent is None:
                 raise RuntimeError("missing walk parent")
             if parent[0] == "origin":
-                _, street, seq, dep, arr = parent
-                add_walk(seq, dep, arr)
+                _, street, dep, arr = parent
+                add_walk(walks.path(street, platforms[p]) or (), dep, arr)
                 return
-            _, from_p, seq, dep, arr = parent
+            _, from_p, dep, arr = parent
             reconstruct_alight(from_p)
-            add_walk(seq, dep, arr)
+            add_walk(walks.path(platforms[from_p], platforms[p]) or (), dep, arr)
 
         kind = dest_parent[0]
         if kind == "walk":

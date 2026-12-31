@@ -128,8 +128,7 @@ def _totals(router: Router, slots, days: int) -> dict:
         if int(baseline.codes[i]) != ACCESSIBLE:
             continue
         for slot in by_depart.get(demand.depart, []):
-            during = router.evaluate(slot.state)
-            if int(during.codes[i]) != ACCESSIBLE:
+            if not router.evaluate(slot.state).ok[i]:
                 lost += demand.riders * slot.days
     return {
         "riders": riders_one_day * days,
@@ -151,18 +150,22 @@ def _step_free_kind(router: Router, station_id: str) -> str:
     known = _reachable(net, streets, optimistic=False)
     if any(p in known for p in platforms):
         return "documented"
+    if any(p in _reachable(net, streets, optimistic=False, proposed=True) for p in platforms):
+        return "proposed"
     hoped = _reachable(net, streets, optimistic=True)
     if any(p in hoped for p in platforms):
         return "unknown"
     return "none"
 
 
-def _reachable(net: Network, starts, optimistic: bool) -> set[str]:
+def _reachable(net: Network, starts, optimistic: bool, proposed: bool = False) -> set[str]:
     adj = {}
     for link in net.links:
         if link.kind == "stairs":
             continue
         if link.kind == "unknown" and not optimistic:
+            continue
+        if link.elevator in net.baseline_state and not proposed:
             continue
         adj.setdefault(link.from_id, []).append(link.to)
         adj.setdefault(link.to, []).append(link.from_id)
@@ -197,8 +200,7 @@ def _station_stats(router: Router, slots, days: int) -> list[dict]:
         for sid in touch:
             base_ok[sid] += demand.riders * days
         for slot in by_depart.get(demand.depart, []):
-            during = router.evaluate(slot.state)
-            if int(during.codes[i]) != ACCESSIBLE:
+            if not router.evaluate(slot.state).ok[i]:
                 for sid in touch:
                     lost[sid] += demand.riders * slot.days
     out = []
@@ -239,7 +241,7 @@ def _lines(net: Network) -> list[dict]:
 
 def _caveats(net: Network, totals: dict, plan_rows: list[dict]) -> list[str]:
     caveats = [
-        "Ridership is a stand-in for everyone who rides. It is not a count of disabled riders.",
+        "Ridership counts all riders. It is only a stand-in for disabled riders' demand, which is not measured here.",
         "This is a planning tool, not travel advice.",
     ]
     if net.made_up:
@@ -257,13 +259,13 @@ def _caveats(net: Network, totals: dict, plan_rows: list[dict]) -> list[str]:
         caveats.append(
             f"{_fmt_num(totals['unknown_even_then'])} journeys have unknown accessibility. Unknown is not counted as restored or as lost for certain."
         )
-    return caveats
+    return caveats + list(net.notes)
 
 
 def _fmt_num(value: float) -> str:
     if abs(value - round(value)) < 1e-6:
-        return str(int(round(value)))
-    return f"{value:.1f}"
+        return f"{int(round(value)):,}"
+    return f"{value:,.0f}"
 
 
 def build_report(net: Network, dates, budget) -> dict:
@@ -276,7 +278,9 @@ def build_report(net: Network, dates, budget) -> dict:
     days = len(dates)
     router = Router(net)
     slots = build_slots(net, dates)
-    problem = Problem(router, slots)
+    large = len(net.demand) > 20_000
+    problem = Problem(router, slots, workers=4 if large else 1)
+    draws = 20 if large else 200
     names = _station_name(net)
     demand_by_id = {d.id: d for d in net.demand}
     elev_by_id = {e.id: e for e in net.elevators}
@@ -286,6 +290,7 @@ def build_report(net: Network, dates, budget) -> dict:
 
     plans = []
     full_rows = []
+    rows_of = {}
     for b in range(1, budget + 1):
         plan = greedy_plans[b]
         steps_out = []
@@ -294,7 +299,10 @@ def build_report(net: Network, dates, budget) -> dict:
         for rank, step in enumerate(plan.steps, start=1):
             added = tuple(step["added"])
             chosen_so_far.extend(added)
-            after_rows = problem.rows(chosen_so_far)
+            key = frozenset(chosen_so_far)
+            if key not in rows_of:  # smaller budgets usually repeat the first steps of larger ones
+                rows_of[key] = problem.rows(key)
+            after_rows = rows_of[key]
             new_rows = [_decorate_row(r, names, demand_by_id) for r in _new_rows(prev_rows, after_rows)]
             prev_rows = after_rows
             earlier = frozenset(chosen_so_far) - frozenset(added)
@@ -336,7 +344,7 @@ def build_report(net: Network, dates, budget) -> dict:
             "busiest_station": float(busiest_station(problem, b).value.restored),
             "longest_outage": float(longest_outage(problem, b).value.restored),
             "hours_times_riders": float(hours_times_riders(problem, b).value.restored),
-            "random": float(random_mean(problem, b).restored),
+            "random": float(random_mean(problem, b, draws).restored),
             "exact": None if n_cand > 20 else float(problem.exact(b).value.restored),
         }
         plans.append(
@@ -373,6 +381,7 @@ def build_report(net: Network, dates, budget) -> dict:
         "made_up": bool(net.made_up),
         "period": {"from": start.isoformat(), "to": end.isoformat(), "days": days},
         "budget": budget,
+        "random_draws": draws,
         "caveats": _caveats(net, totals, full_rows),
         "totals": totals,
         "plans": plans,
