@@ -1,0 +1,4650 @@
+{
+ "name": "Harbor City",
+ "made_up": true,
+ "settings": {
+  "change_seconds": 60,
+  "max_journey_minutes": 180
+ },
+ "stations": [
+  {
+   "id": "A",
+   "name": "Anchor Quay",
+   "x": 0,
+   "y": 0
+  },
+  {
+   "id": "B",
+   "name": "Bell Street",
+   "x": 2,
+   "y": 0
+  },
+  {
+   "id": "C",
+   "name": "Central",
+   "x": 4,
+   "y": 0
+  },
+  {
+   "id": "D",
+   "name": "Dock Road",
+   "x": 6,
+   "y": 0
+  },
+  {
+   "id": "E",
+   "name": "East Pier",
+   "x": 8,
+   "y": 0
+  },
+  {
+   "id": "F",
+   "name": "Foundry",
+   "x": 4,
+   "y": 3
+  },
+  {
+   "id": "G",
+   "name": "Garden Hill",
+   "x": 4,
+   "y": -2
+  },
+  {
+   "id": "H",
+   "name": "Harbor Park",
+   "x": 4,
+   "y": -4
+  }
+ ],
+ "nodes": [
+  {
+   "id": "A.street",
+   "station": "A",
+   "kind": "street",
+   "label": "street"
+  },
+  {
+   "id": "B.street",
+   "station": "B",
+   "kind": "street",
+   "label": "street"
+  },
+  {
+   "id": "C.street",
+   "station": "C",
+   "kind": "street",
+   "label": "street"
+  },
+  {
+   "id": "D.street",
+   "station": "D",
+   "kind": "street",
+   "label": "street"
+  },
+  {
+   "id": "E.street",
+   "station": "E",
+   "kind": "street",
+   "label": "street"
+  },
+  {
+   "id": "F.street",
+   "station": "F",
+   "kind": "street",
+   "label": "street"
+  },
+  {
+   "id": "G.street",
+   "station": "G",
+   "kind": "street",
+   "label": "street"
+  },
+  {
+   "id": "H.street",
+   "station": "H",
+   "kind": "street",
+   "label": "street"
+  },
+  {
+   "id": "A.mezz",
+   "station": "A",
+   "kind": "mezzanine",
+   "label": "mezzanine"
+  },
+  {
+   "id": "C.mezz",
+   "station": "C",
+   "kind": "mezzanine",
+   "label": "mezzanine"
+  },
+  {
+   "id": "A.red",
+   "station": "A",
+   "kind": "platform",
+   "label": "Red line, both directions"
+  },
+  {
+   "id": "C.red",
+   "station": "C",
+   "kind": "platform",
+   "label": "Red line, both directions"
+  },
+  {
+   "id": "D.red",
+   "station": "D",
+   "kind": "platform",
+   "label": "Red line, both directions"
+  },
+  {
+   "id": "E.red",
+   "station": "E",
+   "kind": "platform",
+   "label": "Red line, both directions"
+  },
+  {
+   "id": "B.north",
+   "station": "B",
+   "kind": "platform",
+   "label": "Red line toward East Pier"
+  },
+  {
+   "id": "B.south",
+   "station": "B",
+   "kind": "platform",
+   "label": "Red line toward Anchor Quay"
+  },
+  {
+   "id": "C.blue",
+   "station": "C",
+   "kind": "platform",
+   "label": "Blue line, both directions"
+  },
+  {
+   "id": "F.blue",
+   "station": "F",
+   "kind": "platform",
+   "label": "Blue line, both directions"
+  },
+  {
+   "id": "G.blue",
+   "station": "G",
+   "kind": "platform",
+   "label": "Blue line, both directions"
+  },
+  {
+   "id": "H.blue",
+   "station": "H",
+   "kind": "platform",
+   "label": "Blue line, both directions"
+  }
+ ],
+ "links": [
+  {
+   "id": "A.l1",
+   "from": "A.street",
+   "to": "A.mezz",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "A1",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "A.l2",
+   "from": "A.mezz",
+   "to": "A.red",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "A2",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "B.l1",
+   "from": "B.street",
+   "to": "B.north",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "B1",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "B.l2",
+   "from": "B.street",
+   "to": "B.south",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "B2",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "C.l1",
+   "from": "C.street",
+   "to": "C.mezz",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "C1",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "C.l2",
+   "from": "C.mezz",
+   "to": "C.red",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "C2",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "C.l3",
+   "from": "C.mezz",
+   "to": "C.blue",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "C3",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "C.l4",
+   "from": "C.mezz",
+   "to": "C.blue",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "C4",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "D.l1",
+   "from": "D.street",
+   "to": "D.red",
+   "kind": "ramp",
+   "seconds": 60,
+   "elevator": null,
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "E.l1",
+   "from": "E.street",
+   "to": "E.red",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "E1",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "F.l1",
+   "from": "F.street",
+   "to": "F.blue",
+   "kind": "ramp",
+   "seconds": 60,
+   "elevator": null,
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "G.l0",
+   "from": "G.street",
+   "to": "G.blue",
+   "kind": "stairs",
+   "seconds": 60,
+   "elevator": null,
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "G.l1",
+   "from": "G.street",
+   "to": "G.blue",
+   "kind": "elevator",
+   "seconds": 120,
+   "elevator": "G9",
+   "evidence": "documented",
+   "source": "made up"
+  },
+  {
+   "id": "H.l1",
+   "from": "H.street",
+   "to": "H.blue",
+   "kind": "unknown",
+   "seconds": 120,
+   "elevator": null,
+   "evidence": "unknown",
+   "source": "made up"
+  }
+ ],
+ "elevators": [
+  {
+   "id": "A1",
+   "station": "A",
+   "status": "existing",
+   "cost": 1,
+   "label": "street to mezzanine",
+   "source": "made up"
+  },
+  {
+   "id": "A2",
+   "station": "A",
+   "status": "existing",
+   "cost": 1,
+   "label": "mezzanine to Red line",
+   "source": "made up"
+  },
+  {
+   "id": "B1",
+   "station": "B",
+   "status": "existing",
+   "cost": 1,
+   "label": "street to Red line toward East Pier",
+   "source": "made up"
+  },
+  {
+   "id": "B2",
+   "station": "B",
+   "status": "existing",
+   "cost": 1,
+   "label": "street to Red line toward Anchor Quay",
+   "source": "made up"
+  },
+  {
+   "id": "C1",
+   "station": "C",
+   "status": "existing",
+   "cost": 1,
+   "label": "street to mezzanine",
+   "source": "made up"
+  },
+  {
+   "id": "C2",
+   "station": "C",
+   "status": "existing",
+   "cost": 1,
+   "label": "mezzanine to Red line",
+   "source": "made up"
+  },
+  {
+   "id": "C3",
+   "station": "C",
+   "status": "existing",
+   "cost": 1,
+   "label": "mezzanine to Blue line, north shaft",
+   "source": "made up"
+  },
+  {
+   "id": "C4",
+   "station": "C",
+   "status": "existing",
+   "cost": 1,
+   "label": "mezzanine to Blue line, south shaft",
+   "source": "made up"
+  },
+  {
+   "id": "E1",
+   "station": "E",
+   "status": "existing",
+   "cost": 1,
+   "label": "street to Red line",
+   "source": "made up"
+  },
+  {
+   "id": "G9",
+   "station": "G",
+   "status": "proposed",
+   "cost": 1,
+   "label": "proposed: street to Blue line",
+   "source": "made up"
+  }
+ ],
+ "trips": [
+  {
+   "id": "Red-N-0600",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 21600,
+     "depart": 21600
+    },
+    {
+     "platform": "B.north",
+     "arrive": 21900,
+     "depart": 21900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 22200,
+     "depart": 22200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 22500,
+     "depart": 22500
+    },
+    {
+     "platform": "E.red",
+     "arrive": 22800,
+     "depart": 22800
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0610",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 22200,
+     "depart": 22200
+    },
+    {
+     "platform": "B.north",
+     "arrive": 22500,
+     "depart": 22500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 22800,
+     "depart": 22800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 23100,
+     "depart": 23100
+    },
+    {
+     "platform": "E.red",
+     "arrive": 23400,
+     "depart": 23400
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0620",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 22800,
+     "depart": 22800
+    },
+    {
+     "platform": "B.north",
+     "arrive": 23100,
+     "depart": 23100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 23400,
+     "depart": 23400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 23700,
+     "depart": 23700
+    },
+    {
+     "platform": "E.red",
+     "arrive": 24000,
+     "depart": 24000
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0630",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 23400,
+     "depart": 23400
+    },
+    {
+     "platform": "B.north",
+     "arrive": 23700,
+     "depart": 23700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 24000,
+     "depart": 24000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 24300,
+     "depart": 24300
+    },
+    {
+     "platform": "E.red",
+     "arrive": 24600,
+     "depart": 24600
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0640",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 24000,
+     "depart": 24000
+    },
+    {
+     "platform": "B.north",
+     "arrive": 24300,
+     "depart": 24300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 24600,
+     "depart": 24600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 24900,
+     "depart": 24900
+    },
+    {
+     "platform": "E.red",
+     "arrive": 25200,
+     "depart": 25200
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0650",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 24600,
+     "depart": 24600
+    },
+    {
+     "platform": "B.north",
+     "arrive": 24900,
+     "depart": 24900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 25200,
+     "depart": 25200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 25500,
+     "depart": 25500
+    },
+    {
+     "platform": "E.red",
+     "arrive": 25800,
+     "depart": 25800
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0700",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 25200,
+     "depart": 25200
+    },
+    {
+     "platform": "B.north",
+     "arrive": 25500,
+     "depart": 25500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 25800,
+     "depart": 25800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 26100,
+     "depart": 26100
+    },
+    {
+     "platform": "E.red",
+     "arrive": 26400,
+     "depart": 26400
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0710",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 25800,
+     "depart": 25800
+    },
+    {
+     "platform": "B.north",
+     "arrive": 26100,
+     "depart": 26100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 26400,
+     "depart": 26400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 26700,
+     "depart": 26700
+    },
+    {
+     "platform": "E.red",
+     "arrive": 27000,
+     "depart": 27000
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0720",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 26400,
+     "depart": 26400
+    },
+    {
+     "platform": "B.north",
+     "arrive": 26700,
+     "depart": 26700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 27000,
+     "depart": 27000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 27300,
+     "depart": 27300
+    },
+    {
+     "platform": "E.red",
+     "arrive": 27600,
+     "depart": 27600
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0730",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 27000,
+     "depart": 27000
+    },
+    {
+     "platform": "B.north",
+     "arrive": 27300,
+     "depart": 27300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 27600,
+     "depart": 27600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 27900,
+     "depart": 27900
+    },
+    {
+     "platform": "E.red",
+     "arrive": 28200,
+     "depart": 28200
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0740",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 27600,
+     "depart": 27600
+    },
+    {
+     "platform": "B.north",
+     "arrive": 27900,
+     "depart": 27900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 28200,
+     "depart": 28200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 28500,
+     "depart": 28500
+    },
+    {
+     "platform": "E.red",
+     "arrive": 28800,
+     "depart": 28800
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0750",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 28200,
+     "depart": 28200
+    },
+    {
+     "platform": "B.north",
+     "arrive": 28500,
+     "depart": 28500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 28800,
+     "depart": 28800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 29100,
+     "depart": 29100
+    },
+    {
+     "platform": "E.red",
+     "arrive": 29400,
+     "depart": 29400
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0800",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 28800,
+     "depart": 28800
+    },
+    {
+     "platform": "B.north",
+     "arrive": 29100,
+     "depart": 29100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 29400,
+     "depart": 29400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 29700,
+     "depart": 29700
+    },
+    {
+     "platform": "E.red",
+     "arrive": 30000,
+     "depart": 30000
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0810",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 29400,
+     "depart": 29400
+    },
+    {
+     "platform": "B.north",
+     "arrive": 29700,
+     "depart": 29700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 30000,
+     "depart": 30000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 30300,
+     "depart": 30300
+    },
+    {
+     "platform": "E.red",
+     "arrive": 30600,
+     "depart": 30600
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0820",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 30000,
+     "depart": 30000
+    },
+    {
+     "platform": "B.north",
+     "arrive": 30300,
+     "depart": 30300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 30600,
+     "depart": 30600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 30900,
+     "depart": 30900
+    },
+    {
+     "platform": "E.red",
+     "arrive": 31200,
+     "depart": 31200
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0830",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 30600,
+     "depart": 30600
+    },
+    {
+     "platform": "B.north",
+     "arrive": 30900,
+     "depart": 30900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 31200,
+     "depart": 31200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 31500,
+     "depart": 31500
+    },
+    {
+     "platform": "E.red",
+     "arrive": 31800,
+     "depart": 31800
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0840",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 31200,
+     "depart": 31200
+    },
+    {
+     "platform": "B.north",
+     "arrive": 31500,
+     "depart": 31500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 31800,
+     "depart": 31800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 32100,
+     "depart": 32100
+    },
+    {
+     "platform": "E.red",
+     "arrive": 32400,
+     "depart": 32400
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0850",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 31800,
+     "depart": 31800
+    },
+    {
+     "platform": "B.north",
+     "arrive": 32100,
+     "depart": 32100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 32400,
+     "depart": 32400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 32700,
+     "depart": 32700
+    },
+    {
+     "platform": "E.red",
+     "arrive": 33000,
+     "depart": 33000
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0900",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 32400,
+     "depart": 32400
+    },
+    {
+     "platform": "B.north",
+     "arrive": 32700,
+     "depart": 32700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 33000,
+     "depart": 33000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 33300,
+     "depart": 33300
+    },
+    {
+     "platform": "E.red",
+     "arrive": 33600,
+     "depart": 33600
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0910",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 33000,
+     "depart": 33000
+    },
+    {
+     "platform": "B.north",
+     "arrive": 33300,
+     "depart": 33300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 33600,
+     "depart": 33600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 33900,
+     "depart": 33900
+    },
+    {
+     "platform": "E.red",
+     "arrive": 34200,
+     "depart": 34200
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0920",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 33600,
+     "depart": 33600
+    },
+    {
+     "platform": "B.north",
+     "arrive": 33900,
+     "depart": 33900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 34200,
+     "depart": 34200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 34500,
+     "depart": 34500
+    },
+    {
+     "platform": "E.red",
+     "arrive": 34800,
+     "depart": 34800
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0930",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 34200,
+     "depart": 34200
+    },
+    {
+     "platform": "B.north",
+     "arrive": 34500,
+     "depart": 34500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 34800,
+     "depart": 34800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 35100,
+     "depart": 35100
+    },
+    {
+     "platform": "E.red",
+     "arrive": 35400,
+     "depart": 35400
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0940",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 34800,
+     "depart": 34800
+    },
+    {
+     "platform": "B.north",
+     "arrive": 35100,
+     "depart": 35100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 35400,
+     "depart": 35400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 35700,
+     "depart": 35700
+    },
+    {
+     "platform": "E.red",
+     "arrive": 36000,
+     "depart": 36000
+    }
+   ]
+  },
+  {
+   "id": "Red-N-0950",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 35400,
+     "depart": 35400
+    },
+    {
+     "platform": "B.north",
+     "arrive": 35700,
+     "depart": 35700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 36000,
+     "depart": 36000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 36300,
+     "depart": 36300
+    },
+    {
+     "platform": "E.red",
+     "arrive": 36600,
+     "depart": 36600
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1000",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 36000,
+     "depart": 36000
+    },
+    {
+     "platform": "B.north",
+     "arrive": 36300,
+     "depart": 36300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 36600,
+     "depart": 36600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 36900,
+     "depart": 36900
+    },
+    {
+     "platform": "E.red",
+     "arrive": 37200,
+     "depart": 37200
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1010",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 36600,
+     "depart": 36600
+    },
+    {
+     "platform": "B.north",
+     "arrive": 36900,
+     "depart": 36900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 37200,
+     "depart": 37200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 37500,
+     "depart": 37500
+    },
+    {
+     "platform": "E.red",
+     "arrive": 37800,
+     "depart": 37800
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1020",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 37200,
+     "depart": 37200
+    },
+    {
+     "platform": "B.north",
+     "arrive": 37500,
+     "depart": 37500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 37800,
+     "depart": 37800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 38100,
+     "depart": 38100
+    },
+    {
+     "platform": "E.red",
+     "arrive": 38400,
+     "depart": 38400
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1030",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 37800,
+     "depart": 37800
+    },
+    {
+     "platform": "B.north",
+     "arrive": 38100,
+     "depart": 38100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 38400,
+     "depart": 38400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 38700,
+     "depart": 38700
+    },
+    {
+     "platform": "E.red",
+     "arrive": 39000,
+     "depart": 39000
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1040",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 38400,
+     "depart": 38400
+    },
+    {
+     "platform": "B.north",
+     "arrive": 38700,
+     "depart": 38700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 39000,
+     "depart": 39000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 39300,
+     "depart": 39300
+    },
+    {
+     "platform": "E.red",
+     "arrive": 39600,
+     "depart": 39600
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1050",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 39000,
+     "depart": 39000
+    },
+    {
+     "platform": "B.north",
+     "arrive": 39300,
+     "depart": 39300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 39600,
+     "depart": 39600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 39900,
+     "depart": 39900
+    },
+    {
+     "platform": "E.red",
+     "arrive": 40200,
+     "depart": 40200
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1100",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 39600,
+     "depart": 39600
+    },
+    {
+     "platform": "B.north",
+     "arrive": 39900,
+     "depart": 39900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 40200,
+     "depart": 40200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 40500,
+     "depart": 40500
+    },
+    {
+     "platform": "E.red",
+     "arrive": 40800,
+     "depart": 40800
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1110",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 40200,
+     "depart": 40200
+    },
+    {
+     "platform": "B.north",
+     "arrive": 40500,
+     "depart": 40500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 40800,
+     "depart": 40800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 41100,
+     "depart": 41100
+    },
+    {
+     "platform": "E.red",
+     "arrive": 41400,
+     "depart": 41400
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1120",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 40800,
+     "depart": 40800
+    },
+    {
+     "platform": "B.north",
+     "arrive": 41100,
+     "depart": 41100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 41400,
+     "depart": 41400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 41700,
+     "depart": 41700
+    },
+    {
+     "platform": "E.red",
+     "arrive": 42000,
+     "depart": 42000
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1130",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 41400,
+     "depart": 41400
+    },
+    {
+     "platform": "B.north",
+     "arrive": 41700,
+     "depart": 41700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 42000,
+     "depart": 42000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 42300,
+     "depart": 42300
+    },
+    {
+     "platform": "E.red",
+     "arrive": 42600,
+     "depart": 42600
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1140",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 42000,
+     "depart": 42000
+    },
+    {
+     "platform": "B.north",
+     "arrive": 42300,
+     "depart": 42300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 42600,
+     "depart": 42600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 42900,
+     "depart": 42900
+    },
+    {
+     "platform": "E.red",
+     "arrive": 43200,
+     "depart": 43200
+    }
+   ]
+  },
+  {
+   "id": "Red-N-1150",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "A.red",
+     "arrive": 42600,
+     "depart": 42600
+    },
+    {
+     "platform": "B.north",
+     "arrive": 42900,
+     "depart": 42900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 43200,
+     "depart": 43200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 43500,
+     "depart": 43500
+    },
+    {
+     "platform": "E.red",
+     "arrive": 43800,
+     "depart": 43800
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0600",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 21600,
+     "depart": 21600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 21900,
+     "depart": 21900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 22200,
+     "depart": 22200
+    },
+    {
+     "platform": "B.south",
+     "arrive": 22500,
+     "depart": 22500
+    },
+    {
+     "platform": "A.red",
+     "arrive": 22800,
+     "depart": 22800
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0610",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 22200,
+     "depart": 22200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 22500,
+     "depart": 22500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 22800,
+     "depart": 22800
+    },
+    {
+     "platform": "B.south",
+     "arrive": 23100,
+     "depart": 23100
+    },
+    {
+     "platform": "A.red",
+     "arrive": 23400,
+     "depart": 23400
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0620",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 22800,
+     "depart": 22800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 23100,
+     "depart": 23100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 23400,
+     "depart": 23400
+    },
+    {
+     "platform": "B.south",
+     "arrive": 23700,
+     "depart": 23700
+    },
+    {
+     "platform": "A.red",
+     "arrive": 24000,
+     "depart": 24000
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0630",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 23400,
+     "depart": 23400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 23700,
+     "depart": 23700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 24000,
+     "depart": 24000
+    },
+    {
+     "platform": "B.south",
+     "arrive": 24300,
+     "depart": 24300
+    },
+    {
+     "platform": "A.red",
+     "arrive": 24600,
+     "depart": 24600
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0640",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 24000,
+     "depart": 24000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 24300,
+     "depart": 24300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 24600,
+     "depart": 24600
+    },
+    {
+     "platform": "B.south",
+     "arrive": 24900,
+     "depart": 24900
+    },
+    {
+     "platform": "A.red",
+     "arrive": 25200,
+     "depart": 25200
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0650",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 24600,
+     "depart": 24600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 24900,
+     "depart": 24900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 25200,
+     "depart": 25200
+    },
+    {
+     "platform": "B.south",
+     "arrive": 25500,
+     "depart": 25500
+    },
+    {
+     "platform": "A.red",
+     "arrive": 25800,
+     "depart": 25800
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0700",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 25200,
+     "depart": 25200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 25500,
+     "depart": 25500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 25800,
+     "depart": 25800
+    },
+    {
+     "platform": "B.south",
+     "arrive": 26100,
+     "depart": 26100
+    },
+    {
+     "platform": "A.red",
+     "arrive": 26400,
+     "depart": 26400
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0710",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 25800,
+     "depart": 25800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 26100,
+     "depart": 26100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 26400,
+     "depart": 26400
+    },
+    {
+     "platform": "B.south",
+     "arrive": 26700,
+     "depart": 26700
+    },
+    {
+     "platform": "A.red",
+     "arrive": 27000,
+     "depart": 27000
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0720",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 26400,
+     "depart": 26400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 26700,
+     "depart": 26700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 27000,
+     "depart": 27000
+    },
+    {
+     "platform": "B.south",
+     "arrive": 27300,
+     "depart": 27300
+    },
+    {
+     "platform": "A.red",
+     "arrive": 27600,
+     "depart": 27600
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0730",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 27000,
+     "depart": 27000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 27300,
+     "depart": 27300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 27600,
+     "depart": 27600
+    },
+    {
+     "platform": "B.south",
+     "arrive": 27900,
+     "depart": 27900
+    },
+    {
+     "platform": "A.red",
+     "arrive": 28200,
+     "depart": 28200
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0740",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 27600,
+     "depart": 27600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 27900,
+     "depart": 27900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 28200,
+     "depart": 28200
+    },
+    {
+     "platform": "B.south",
+     "arrive": 28500,
+     "depart": 28500
+    },
+    {
+     "platform": "A.red",
+     "arrive": 28800,
+     "depart": 28800
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0750",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 28200,
+     "depart": 28200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 28500,
+     "depart": 28500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 28800,
+     "depart": 28800
+    },
+    {
+     "platform": "B.south",
+     "arrive": 29100,
+     "depart": 29100
+    },
+    {
+     "platform": "A.red",
+     "arrive": 29400,
+     "depart": 29400
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0800",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 28800,
+     "depart": 28800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 29100,
+     "depart": 29100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 29400,
+     "depart": 29400
+    },
+    {
+     "platform": "B.south",
+     "arrive": 29700,
+     "depart": 29700
+    },
+    {
+     "platform": "A.red",
+     "arrive": 30000,
+     "depart": 30000
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0810",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 29400,
+     "depart": 29400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 29700,
+     "depart": 29700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 30000,
+     "depart": 30000
+    },
+    {
+     "platform": "B.south",
+     "arrive": 30300,
+     "depart": 30300
+    },
+    {
+     "platform": "A.red",
+     "arrive": 30600,
+     "depart": 30600
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0820",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 30000,
+     "depart": 30000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 30300,
+     "depart": 30300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 30600,
+     "depart": 30600
+    },
+    {
+     "platform": "B.south",
+     "arrive": 30900,
+     "depart": 30900
+    },
+    {
+     "platform": "A.red",
+     "arrive": 31200,
+     "depart": 31200
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0830",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 30600,
+     "depart": 30600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 30900,
+     "depart": 30900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 31200,
+     "depart": 31200
+    },
+    {
+     "platform": "B.south",
+     "arrive": 31500,
+     "depart": 31500
+    },
+    {
+     "platform": "A.red",
+     "arrive": 31800,
+     "depart": 31800
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0840",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 31200,
+     "depart": 31200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 31500,
+     "depart": 31500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 31800,
+     "depart": 31800
+    },
+    {
+     "platform": "B.south",
+     "arrive": 32100,
+     "depart": 32100
+    },
+    {
+     "platform": "A.red",
+     "arrive": 32400,
+     "depart": 32400
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0850",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 31800,
+     "depart": 31800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 32100,
+     "depart": 32100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 32400,
+     "depart": 32400
+    },
+    {
+     "platform": "B.south",
+     "arrive": 32700,
+     "depart": 32700
+    },
+    {
+     "platform": "A.red",
+     "arrive": 33000,
+     "depart": 33000
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0900",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 32400,
+     "depart": 32400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 32700,
+     "depart": 32700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 33000,
+     "depart": 33000
+    },
+    {
+     "platform": "B.south",
+     "arrive": 33300,
+     "depart": 33300
+    },
+    {
+     "platform": "A.red",
+     "arrive": 33600,
+     "depart": 33600
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0910",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 33000,
+     "depart": 33000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 33300,
+     "depart": 33300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 33600,
+     "depart": 33600
+    },
+    {
+     "platform": "B.south",
+     "arrive": 33900,
+     "depart": 33900
+    },
+    {
+     "platform": "A.red",
+     "arrive": 34200,
+     "depart": 34200
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0920",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 33600,
+     "depart": 33600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 33900,
+     "depart": 33900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 34200,
+     "depart": 34200
+    },
+    {
+     "platform": "B.south",
+     "arrive": 34500,
+     "depart": 34500
+    },
+    {
+     "platform": "A.red",
+     "arrive": 34800,
+     "depart": 34800
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0930",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 34200,
+     "depart": 34200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 34500,
+     "depart": 34500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 34800,
+     "depart": 34800
+    },
+    {
+     "platform": "B.south",
+     "arrive": 35100,
+     "depart": 35100
+    },
+    {
+     "platform": "A.red",
+     "arrive": 35400,
+     "depart": 35400
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0940",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 34800,
+     "depart": 34800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 35100,
+     "depart": 35100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 35400,
+     "depart": 35400
+    },
+    {
+     "platform": "B.south",
+     "arrive": 35700,
+     "depart": 35700
+    },
+    {
+     "platform": "A.red",
+     "arrive": 36000,
+     "depart": 36000
+    }
+   ]
+  },
+  {
+   "id": "Red-S-0950",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 35400,
+     "depart": 35400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 35700,
+     "depart": 35700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 36000,
+     "depart": 36000
+    },
+    {
+     "platform": "B.south",
+     "arrive": 36300,
+     "depart": 36300
+    },
+    {
+     "platform": "A.red",
+     "arrive": 36600,
+     "depart": 36600
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1000",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 36000,
+     "depart": 36000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 36300,
+     "depart": 36300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 36600,
+     "depart": 36600
+    },
+    {
+     "platform": "B.south",
+     "arrive": 36900,
+     "depart": 36900
+    },
+    {
+     "platform": "A.red",
+     "arrive": 37200,
+     "depart": 37200
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1010",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 36600,
+     "depart": 36600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 36900,
+     "depart": 36900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 37200,
+     "depart": 37200
+    },
+    {
+     "platform": "B.south",
+     "arrive": 37500,
+     "depart": 37500
+    },
+    {
+     "platform": "A.red",
+     "arrive": 37800,
+     "depart": 37800
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1020",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 37200,
+     "depart": 37200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 37500,
+     "depart": 37500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 37800,
+     "depart": 37800
+    },
+    {
+     "platform": "B.south",
+     "arrive": 38100,
+     "depart": 38100
+    },
+    {
+     "platform": "A.red",
+     "arrive": 38400,
+     "depart": 38400
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1030",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 37800,
+     "depart": 37800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 38100,
+     "depart": 38100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 38400,
+     "depart": 38400
+    },
+    {
+     "platform": "B.south",
+     "arrive": 38700,
+     "depart": 38700
+    },
+    {
+     "platform": "A.red",
+     "arrive": 39000,
+     "depart": 39000
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1040",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 38400,
+     "depart": 38400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 38700,
+     "depart": 38700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 39000,
+     "depart": 39000
+    },
+    {
+     "platform": "B.south",
+     "arrive": 39300,
+     "depart": 39300
+    },
+    {
+     "platform": "A.red",
+     "arrive": 39600,
+     "depart": 39600
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1050",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 39000,
+     "depart": 39000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 39300,
+     "depart": 39300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 39600,
+     "depart": 39600
+    },
+    {
+     "platform": "B.south",
+     "arrive": 39900,
+     "depart": 39900
+    },
+    {
+     "platform": "A.red",
+     "arrive": 40200,
+     "depart": 40200
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1100",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 39600,
+     "depart": 39600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 39900,
+     "depart": 39900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 40200,
+     "depart": 40200
+    },
+    {
+     "platform": "B.south",
+     "arrive": 40500,
+     "depart": 40500
+    },
+    {
+     "platform": "A.red",
+     "arrive": 40800,
+     "depart": 40800
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1110",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 40200,
+     "depart": 40200
+    },
+    {
+     "platform": "D.red",
+     "arrive": 40500,
+     "depart": 40500
+    },
+    {
+     "platform": "C.red",
+     "arrive": 40800,
+     "depart": 40800
+    },
+    {
+     "platform": "B.south",
+     "arrive": 41100,
+     "depart": 41100
+    },
+    {
+     "platform": "A.red",
+     "arrive": 41400,
+     "depart": 41400
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1120",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 40800,
+     "depart": 40800
+    },
+    {
+     "platform": "D.red",
+     "arrive": 41100,
+     "depart": 41100
+    },
+    {
+     "platform": "C.red",
+     "arrive": 41400,
+     "depart": 41400
+    },
+    {
+     "platform": "B.south",
+     "arrive": 41700,
+     "depart": 41700
+    },
+    {
+     "platform": "A.red",
+     "arrive": 42000,
+     "depart": 42000
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1130",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 41400,
+     "depart": 41400
+    },
+    {
+     "platform": "D.red",
+     "arrive": 41700,
+     "depart": 41700
+    },
+    {
+     "platform": "C.red",
+     "arrive": 42000,
+     "depart": 42000
+    },
+    {
+     "platform": "B.south",
+     "arrive": 42300,
+     "depart": 42300
+    },
+    {
+     "platform": "A.red",
+     "arrive": 42600,
+     "depart": 42600
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1140",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 42000,
+     "depart": 42000
+    },
+    {
+     "platform": "D.red",
+     "arrive": 42300,
+     "depart": 42300
+    },
+    {
+     "platform": "C.red",
+     "arrive": 42600,
+     "depart": 42600
+    },
+    {
+     "platform": "B.south",
+     "arrive": 42900,
+     "depart": 42900
+    },
+    {
+     "platform": "A.red",
+     "arrive": 43200,
+     "depart": 43200
+    }
+   ]
+  },
+  {
+   "id": "Red-S-1150",
+   "line": "Red",
+   "stops": [
+    {
+     "platform": "E.red",
+     "arrive": 42600,
+     "depart": 42600
+    },
+    {
+     "platform": "D.red",
+     "arrive": 42900,
+     "depart": 42900
+    },
+    {
+     "platform": "C.red",
+     "arrive": 43200,
+     "depart": 43200
+    },
+    {
+     "platform": "B.south",
+     "arrive": 43500,
+     "depart": 43500
+    },
+    {
+     "platform": "A.red",
+     "arrive": 43800,
+     "depart": 43800
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0600",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 21600,
+     "depart": 21600
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 21960,
+     "depart": 21960
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 22320,
+     "depart": 22320
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 22680,
+     "depart": 22680
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0610",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 22200,
+     "depart": 22200
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 22560,
+     "depart": 22560
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 22920,
+     "depart": 22920
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 23280,
+     "depart": 23280
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0620",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 22800,
+     "depart": 22800
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 23160,
+     "depart": 23160
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 23520,
+     "depart": 23520
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 23880,
+     "depart": 23880
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0630",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 23400,
+     "depart": 23400
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 23760,
+     "depart": 23760
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 24120,
+     "depart": 24120
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 24480,
+     "depart": 24480
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0640",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 24000,
+     "depart": 24000
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 24360,
+     "depart": 24360
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 24720,
+     "depart": 24720
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 25080,
+     "depart": 25080
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0650",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 24600,
+     "depart": 24600
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 24960,
+     "depart": 24960
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 25320,
+     "depart": 25320
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 25680,
+     "depart": 25680
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0700",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 25200,
+     "depart": 25200
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 25560,
+     "depart": 25560
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 25920,
+     "depart": 25920
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 26280,
+     "depart": 26280
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0710",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 25800,
+     "depart": 25800
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 26160,
+     "depart": 26160
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 26520,
+     "depart": 26520
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 26880,
+     "depart": 26880
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0720",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 26400,
+     "depart": 26400
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 26760,
+     "depart": 26760
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 27120,
+     "depart": 27120
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 27480,
+     "depart": 27480
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0730",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 27000,
+     "depart": 27000
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 27360,
+     "depart": 27360
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 27720,
+     "depart": 27720
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 28080,
+     "depart": 28080
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0740",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 27600,
+     "depart": 27600
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 27960,
+     "depart": 27960
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 28320,
+     "depart": 28320
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 28680,
+     "depart": 28680
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0750",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 28200,
+     "depart": 28200
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 28560,
+     "depart": 28560
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 28920,
+     "depart": 28920
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 29280,
+     "depart": 29280
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0800",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 28800,
+     "depart": 28800
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 29160,
+     "depart": 29160
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 29520,
+     "depart": 29520
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 29880,
+     "depart": 29880
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0810",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 29400,
+     "depart": 29400
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 29760,
+     "depart": 29760
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 30120,
+     "depart": 30120
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 30480,
+     "depart": 30480
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0820",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 30000,
+     "depart": 30000
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 30360,
+     "depart": 30360
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 30720,
+     "depart": 30720
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 31080,
+     "depart": 31080
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0830",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 30600,
+     "depart": 30600
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 30960,
+     "depart": 30960
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 31320,
+     "depart": 31320
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 31680,
+     "depart": 31680
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0840",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 31200,
+     "depart": 31200
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 31560,
+     "depart": 31560
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 31920,
+     "depart": 31920
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 32280,
+     "depart": 32280
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0850",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 31800,
+     "depart": 31800
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 32160,
+     "depart": 32160
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 32520,
+     "depart": 32520
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 32880,
+     "depart": 32880
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0900",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 32400,
+     "depart": 32400
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 32760,
+     "depart": 32760
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 33120,
+     "depart": 33120
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 33480,
+     "depart": 33480
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0910",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 33000,
+     "depart": 33000
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 33360,
+     "depart": 33360
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 33720,
+     "depart": 33720
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 34080,
+     "depart": 34080
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0920",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 33600,
+     "depart": 33600
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 33960,
+     "depart": 33960
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 34320,
+     "depart": 34320
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 34680,
+     "depart": 34680
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0930",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 34200,
+     "depart": 34200
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 34560,
+     "depart": 34560
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 34920,
+     "depart": 34920
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 35280,
+     "depart": 35280
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0940",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 34800,
+     "depart": 34800
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 35160,
+     "depart": 35160
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 35520,
+     "depart": 35520
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 35880,
+     "depart": 35880
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-0950",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 35400,
+     "depart": 35400
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 35760,
+     "depart": 35760
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 36120,
+     "depart": 36120
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 36480,
+     "depart": 36480
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1000",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 36000,
+     "depart": 36000
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 36360,
+     "depart": 36360
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 36720,
+     "depart": 36720
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 37080,
+     "depart": 37080
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1010",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 36600,
+     "depart": 36600
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 36960,
+     "depart": 36960
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 37320,
+     "depart": 37320
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 37680,
+     "depart": 37680
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1020",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 37200,
+     "depart": 37200
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 37560,
+     "depart": 37560
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 37920,
+     "depart": 37920
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 38280,
+     "depart": 38280
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1030",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 37800,
+     "depart": 37800
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 38160,
+     "depart": 38160
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 38520,
+     "depart": 38520
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 38880,
+     "depart": 38880
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1040",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 38400,
+     "depart": 38400
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 38760,
+     "depart": 38760
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 39120,
+     "depart": 39120
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 39480,
+     "depart": 39480
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1050",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 39000,
+     "depart": 39000
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 39360,
+     "depart": 39360
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 39720,
+     "depart": 39720
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 40080,
+     "depart": 40080
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1100",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 39600,
+     "depart": 39600
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 39960,
+     "depart": 39960
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 40320,
+     "depart": 40320
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 40680,
+     "depart": 40680
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1110",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 40200,
+     "depart": 40200
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 40560,
+     "depart": 40560
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 40920,
+     "depart": 40920
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 41280,
+     "depart": 41280
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1120",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 40800,
+     "depart": 40800
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 41160,
+     "depart": 41160
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 41520,
+     "depart": 41520
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 41880,
+     "depart": 41880
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1130",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 41400,
+     "depart": 41400
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 41760,
+     "depart": 41760
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 42120,
+     "depart": 42120
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 42480,
+     "depart": 42480
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1140",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 42000,
+     "depart": 42000
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 42360,
+     "depart": 42360
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 42720,
+     "depart": 42720
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 43080,
+     "depart": 43080
+    }
+   ]
+  },
+  {
+   "id": "Blue-E-1150",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "F.blue",
+     "arrive": 42600,
+     "depart": 42600
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 42960,
+     "depart": 42960
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 43320,
+     "depart": 43320
+    },
+    {
+     "platform": "H.blue",
+     "arrive": 43680,
+     "depart": 43680
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0600",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 21600,
+     "depart": 21600
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 21960,
+     "depart": 21960
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 22320,
+     "depart": 22320
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 22680,
+     "depart": 22680
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0610",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 22200,
+     "depart": 22200
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 22560,
+     "depart": 22560
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 22920,
+     "depart": 22920
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 23280,
+     "depart": 23280
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0620",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 22800,
+     "depart": 22800
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 23160,
+     "depart": 23160
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 23520,
+     "depart": 23520
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 23880,
+     "depart": 23880
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0630",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 23400,
+     "depart": 23400
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 23760,
+     "depart": 23760
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 24120,
+     "depart": 24120
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 24480,
+     "depart": 24480
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0640",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 24000,
+     "depart": 24000
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 24360,
+     "depart": 24360
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 24720,
+     "depart": 24720
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 25080,
+     "depart": 25080
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0650",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 24600,
+     "depart": 24600
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 24960,
+     "depart": 24960
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 25320,
+     "depart": 25320
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 25680,
+     "depart": 25680
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0700",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 25200,
+     "depart": 25200
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 25560,
+     "depart": 25560
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 25920,
+     "depart": 25920
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 26280,
+     "depart": 26280
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0710",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 25800,
+     "depart": 25800
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 26160,
+     "depart": 26160
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 26520,
+     "depart": 26520
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 26880,
+     "depart": 26880
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0720",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 26400,
+     "depart": 26400
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 26760,
+     "depart": 26760
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 27120,
+     "depart": 27120
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 27480,
+     "depart": 27480
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0730",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 27000,
+     "depart": 27000
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 27360,
+     "depart": 27360
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 27720,
+     "depart": 27720
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 28080,
+     "depart": 28080
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0740",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 27600,
+     "depart": 27600
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 27960,
+     "depart": 27960
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 28320,
+     "depart": 28320
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 28680,
+     "depart": 28680
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0750",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 28200,
+     "depart": 28200
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 28560,
+     "depart": 28560
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 28920,
+     "depart": 28920
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 29280,
+     "depart": 29280
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0800",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 28800,
+     "depart": 28800
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 29160,
+     "depart": 29160
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 29520,
+     "depart": 29520
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 29880,
+     "depart": 29880
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0810",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 29400,
+     "depart": 29400
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 29760,
+     "depart": 29760
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 30120,
+     "depart": 30120
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 30480,
+     "depart": 30480
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0820",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 30000,
+     "depart": 30000
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 30360,
+     "depart": 30360
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 30720,
+     "depart": 30720
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 31080,
+     "depart": 31080
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0830",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 30600,
+     "depart": 30600
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 30960,
+     "depart": 30960
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 31320,
+     "depart": 31320
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 31680,
+     "depart": 31680
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0840",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 31200,
+     "depart": 31200
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 31560,
+     "depart": 31560
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 31920,
+     "depart": 31920
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 32280,
+     "depart": 32280
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0850",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 31800,
+     "depart": 31800
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 32160,
+     "depart": 32160
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 32520,
+     "depart": 32520
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 32880,
+     "depart": 32880
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0900",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 32400,
+     "depart": 32400
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 32760,
+     "depart": 32760
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 33120,
+     "depart": 33120
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 33480,
+     "depart": 33480
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0910",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 33000,
+     "depart": 33000
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 33360,
+     "depart": 33360
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 33720,
+     "depart": 33720
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 34080,
+     "depart": 34080
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0920",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 33600,
+     "depart": 33600
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 33960,
+     "depart": 33960
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 34320,
+     "depart": 34320
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 34680,
+     "depart": 34680
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0930",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 34200,
+     "depart": 34200
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 34560,
+     "depart": 34560
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 34920,
+     "depart": 34920
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 35280,
+     "depart": 35280
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0940",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 34800,
+     "depart": 34800
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 35160,
+     "depart": 35160
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 35520,
+     "depart": 35520
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 35880,
+     "depart": 35880
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-0950",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 35400,
+     "depart": 35400
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 35760,
+     "depart": 35760
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 36120,
+     "depart": 36120
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 36480,
+     "depart": 36480
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1000",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 36000,
+     "depart": 36000
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 36360,
+     "depart": 36360
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 36720,
+     "depart": 36720
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 37080,
+     "depart": 37080
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1010",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 36600,
+     "depart": 36600
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 36960,
+     "depart": 36960
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 37320,
+     "depart": 37320
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 37680,
+     "depart": 37680
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1020",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 37200,
+     "depart": 37200
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 37560,
+     "depart": 37560
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 37920,
+     "depart": 37920
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 38280,
+     "depart": 38280
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1030",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 37800,
+     "depart": 37800
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 38160,
+     "depart": 38160
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 38520,
+     "depart": 38520
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 38880,
+     "depart": 38880
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1040",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 38400,
+     "depart": 38400
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 38760,
+     "depart": 38760
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 39120,
+     "depart": 39120
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 39480,
+     "depart": 39480
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1050",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 39000,
+     "depart": 39000
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 39360,
+     "depart": 39360
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 39720,
+     "depart": 39720
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 40080,
+     "depart": 40080
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1100",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 39600,
+     "depart": 39600
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 39960,
+     "depart": 39960
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 40320,
+     "depart": 40320
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 40680,
+     "depart": 40680
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1110",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 40200,
+     "depart": 40200
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 40560,
+     "depart": 40560
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 40920,
+     "depart": 40920
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 41280,
+     "depart": 41280
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1120",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 40800,
+     "depart": 40800
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 41160,
+     "depart": 41160
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 41520,
+     "depart": 41520
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 41880,
+     "depart": 41880
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1130",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 41400,
+     "depart": 41400
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 41760,
+     "depart": 41760
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 42120,
+     "depart": 42120
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 42480,
+     "depart": 42480
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1140",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 42000,
+     "depart": 42000
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 42360,
+     "depart": 42360
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 42720,
+     "depart": 42720
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 43080,
+     "depart": 43080
+    }
+   ]
+  },
+  {
+   "id": "Blue-W-1150",
+   "line": "Blue",
+   "stops": [
+    {
+     "platform": "H.blue",
+     "arrive": 42600,
+     "depart": 42600
+    },
+    {
+     "platform": "G.blue",
+     "arrive": 42960,
+     "depart": 42960
+    },
+    {
+     "platform": "C.blue",
+     "arrive": 43320,
+     "depart": 43320
+    },
+    {
+     "platform": "F.blue",
+     "arrive": 43680,
+     "depart": 43680
+    }
+   ]
+  }
+ ],
+ "demand": [
+  {
+   "id": "A-D",
+   "origin": "A",
+   "destination": "D",
+   "depart": 28800,
+   "riders": 100,
+   "source": "made up"
+  },
+  {
+   "id": "A-E",
+   "origin": "A",
+   "destination": "E",
+   "depart": 28800,
+   "riders": 60,
+   "source": "made up"
+  },
+  {
+   "id": "B-D",
+   "origin": "B",
+   "destination": "D",
+   "depart": 28800,
+   "riders": 80,
+   "source": "made up"
+  },
+  {
+   "id": "D-A",
+   "origin": "D",
+   "destination": "A",
+   "depart": 28800,
+   "riders": 90,
+   "source": "made up"
+  },
+  {
+   "id": "D-B",
+   "origin": "D",
+   "destination": "B",
+   "depart": 28800,
+   "riders": 40,
+   "source": "made up"
+  },
+  {
+   "id": "D-C",
+   "origin": "D",
+   "destination": "C",
+   "depart": 28800,
+   "riders": 200,
+   "source": "made up"
+  },
+  {
+   "id": "F-C",
+   "origin": "F",
+   "destination": "C",
+   "depart": 28800,
+   "riders": 150,
+   "source": "made up"
+  },
+  {
+   "id": "F-D",
+   "origin": "F",
+   "destination": "D",
+   "depart": 28800,
+   "riders": 70,
+   "source": "made up"
+  },
+  {
+   "id": "D-F",
+   "origin": "D",
+   "destination": "F",
+   "depart": 28800,
+   "riders": 50,
+   "source": "made up"
+  },
+  {
+   "id": "F-G",
+   "origin": "F",
+   "destination": "G",
+   "depart": 28800,
+   "riders": 30,
+   "source": "made up"
+  },
+  {
+   "id": "F-H",
+   "origin": "F",
+   "destination": "H",
+   "depart": 28800,
+   "riders": 20,
+   "source": "made up"
+  },
+  {
+   "id": "E-F",
+   "origin": "E",
+   "destination": "F",
+   "depart": 28800,
+   "riders": 10,
+   "source": "made up"
+  }
+ ],
+ "outages": [
+  {
+   "id": "o-A1",
+   "elevator": "A1",
+   "start": "2030-01-01T00:00:00",
+   "end": null,
+   "end_kind": "open",
+   "source": "made up"
+  },
+  {
+   "id": "o-A2",
+   "elevator": "A2",
+   "start": "2030-01-01T00:00:00",
+   "end": "2030-01-06T00:00:00",
+   "end_kind": "confirmed",
+   "source": "made up"
+  },
+  {
+   "id": "o-B1",
+   "elevator": "B1",
+   "start": "2030-01-01T00:00:00",
+   "end": "2030-01-03T00:00:00",
+   "end_kind": "confirmed",
+   "source": "made up"
+  },
+  {
+   "id": "o-C3",
+   "elevator": "C3",
+   "start": "2030-01-01T00:00:00",
+   "end": "2030-01-11T00:00:00",
+   "end_kind": "confirmed",
+   "source": "made up"
+  },
+  {
+   "id": "o-E1",
+   "elevator": "E1",
+   "start": "2030-01-03T00:00:00",
+   "end": "2030-01-11T00:00:00",
+   "end_kind": "notice_removed",
+   "source": "made up"
+  }
+ ]
+}
