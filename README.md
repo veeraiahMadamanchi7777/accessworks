@@ -55,6 +55,7 @@ second row was added after the first showed no gap. For New York the best set ca
   are true**.
 - **Nobody has visited a station.** Elevator paths come from MTA's inventory and from 2021 maps by Data Clinic. Paths worked
   out rather than documented are labelled `inferred`.
+  They matter: in the full October to December report, 253,235 of the 403,602 restored journeys use at least one.
 - **Ridership means all riders.** It is only a stand-in for disabled riders' demand, which may look quite different.
 - **A removed outage notice does not prove a repair.** The archive shows only that the notice went away.
 - **Unknown stays unknown.** With every elevator working, 29% of the morning's trips are step-free on record, 65% are not and 6%
