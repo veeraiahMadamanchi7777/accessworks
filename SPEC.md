@@ -139,3 +139,113 @@ from accessworks.baselines import busiest_station, longest_outage, hours_times_r
 # outage length for ordering = total days in the slots during which the elevator was unavailable
 from accessworks.optimize import gap
 ```
+
+## 9. New York loader (`accessworks/nyc.py`)
+
+Reads files already on disk; it never downloads. `tools/fetch_nyc.py` lists every file, source, size and licence,
+and downloads only with `--yes`.
+
+| File in `data/nyc/` | Source | Used for |
+|---|---|---|
+| `gtfs_subway.zip` | MTA static timetable | trips on one service date |
+| `stations.csv` | data.ny.gov `39hk-dx4f` | complexes, stop ids, accessibility by direction |
+| `assets.csv` | data.ny.gov `94fv-bak7` | each elevator's landings, direction |
+| `od.csv` | data.ny.gov `28vm-gjqr`, one weekday and hour range | demand |
+| `paths.csv` | Data Clinic (Two Sigma) station graphs, 2021, Apache-2.0 | elevator paths in complexes |
+| `outages.csv` | Transit Lab `elevator_outages`, converted by `tools/parquet_to_csv.py` | outage notices |
+| `availability.csv` | data.ny.gov `rc78-7x78` | cross-check only: monthly totals cannot be replayed |
+
+```python
+from accessworks.nyc import build
+raw, report = build(folder, service_date, hours=(8,), departures_per_hour=2, window_minutes=180)
+# raw: network dict (section 1) with made_up False. report: dict of counts, including everything dropped or guessed
+```
+
+**Stations** are complexes (`complex_id`), because ridership is per complex; name = distinct member `stop_name`s joined
+by " / ". Numbers are zero-padded in some files: compare station numbers as integers. Member stations keep their
+`station_id` (MRN) and `gtfs_stop_id`.
+
+**Elevators**: rows of `assets.csv` that are elevators, `ada_compliant` YES, `revenue_machine` YES (or column absent),
+status not starting "Removed", with a known station. The rest are ignored. `MRN_FIX` in the code supplies station
+numbers missing from the source (EL787 and EL788: New Dorp, by their notes); others without a station are counted.
+
+**Which paths to trust**, per complex:
+1. *Data Clinic graph* (`paths.csv`, optional) when it covers the complex and either the complex has several member
+   stations or every current elevator there appears in the graph.
+2. Otherwise the *inventory rule*, per member station. Streets of the member stations of one complex are then joined by
+   `unknown` links (120 s): no source documents a step-free passage.
+
+*Data Clinic graph.* Columns `station_name, from, from_type, to, to_type`; types Elevator, Street, Train, Platform, and
+anything else is a mezzanine. An elevator is a machine with landings (its neighbours): link every pair of its landings
+(90 s). Edges between two non-elevator places are `level` links, 60 s, `inferred`. Elevator links are `documented` when the
+inventory fields name the same landings (street, any mezzanine, platform; compared as a set), else `inferred`.
+A graph elevator that is no longer a current elevator contributes nothing. One `station_name` may cover several
+complexes: an edge belongs to the complex of its elevator; other edges to the complex their places already belong to
+if unique, else they are dropped and counted. Each graph platform is one node `<complex>:<pid>`.
+A Train `X-word` on a platform says which trains stop there: line X, and direction N or S. `north`/`south` are literal;
+other words match the member station's `north_direction_label` / `south_direction_label` (case-insensitive, any word of 4 or
+more letters in common); no match or both: that entry is ignored and counted.
+A trip stop (stop id, line) then uses the platform listing that line and direction for that member station (the member
+whose `daytime_routes` include the line; else any). If the line is not listed but exactly one graph platform serves
+that stop id by another line, use it. Otherwise the stop gets its own node named by the stop id, with an `unknown` link to
+the street if flagged accessible, else `stairs`.
+
+*Inventory rule.* Landings from fields: street if `street_access` YES; mezzanine 1, 2, platform where `+`. Landings from
+`notes`, when they read "P to Q": each side names mezzanine if it contains "mezz", platform if it contains "platform", and the
+left side is the street if it names neither. If the notes give fewer than two landings use the fields; if both agree (mezzanine 1 and 2
+count as the same thing) or there are no usable notes, `documented`; if they disagree use the notes, `inferred`, with the
+mezzanine the fields mark (else mezzanine 1). Link every pair of landings, 90 s. The platform landing means the N, S or both platform
+nodes per `elevator_direction_serviced` (Northbound, Southbound, Both). Direction missing: those links are kind `unknown`,
+naming the elevator. An elevator whose platform landing serves both directions implies one island: N-S `level` link, 30 s,
+`inferred`.
+Nodes: `<mrn>.street`, `<mrn>.mezzanine`, `<mrn>.mezzanine2`, platforms `<gtfs_stop_id>N` / `S`.
+
+**Checking against the accessibility flags**, last, for each member station and direction (all elevators working):
+- flag 0: every elevator link touching that direction's own platform node becomes `unknown`; if there is none, a `stairs`
+  link. On a graph platform, that stop is instead moved to its own stairs-only node.
+- flag 1 and connected to a street by known links: nothing to do.
+- flag 1, not connected, no elevator at the whole complex, `structure` "At Grade" or "Open Cut": `ramp`, 60 s, `inferred`.
+- flag 1, not connected, otherwise: `unknown` street-platform link, 90 s. This is what stops an elevator filed under a
+  sister station from looking like a ramp.
+- anything else (blank): `unknown` link.
+
+**Trips**: services running on the date by `calendar.txt` and `calendar_dates.txt`. Hops that take no time are dropped by
+removing the later stop (counted). Trips outside the window are left out. Trips from the previous service day that run
+past midnight are not included (matters only before about 2 a.m.). `line` is `route_short_name`.
+
+**Demand**: each origin-destination-hour estimate is split evenly across `departures_per_hour` moments, centred in equal
+parts of the hour. Same-complex rows and unknown complexes are dropped and their riders counted in the report.
+
+**Outages** (one row per change event): keep `equipment_type` EL, `ada` true, `is_upcoming` false, known elevator.
+Group by (`equipment`, `outage_start`). Start = `outage_start` (New York time) if parseable, else first sighting. End =
+first `removed` sighting after the last other sighting, converted from UTC, as `notice_removed`; if none and the notice
+is absent from a later day's `baseline` rows, end = that baseline's time, `notice_removed`; else `open`. A group whose
+end is not after its start is dropped and counted. Overlaps of one elevator are fine.
+
+## 10. Report and command line
+
+```
+python3 -m accessworks impact NETWORK --out A1,A2
+python3 -m accessworks replay NETWORK --from 2030-01-01 --to 2030-01-10 --budget 4 --outdir out/ [--weekdays]
+python3 -m accessworks nyc FOLDER --date 2026-11-04 --hours 8 --out out/nyc.json
+```
+`replay` writes `plan.json`, `plan.csv` and a self-contained `index.html`. Errors a user can cause print one plain line and exit 2.
+
+```python
+from accessworks.report import build_report, write_report
+rep = build_report(net, dates, budget)    # JSON-ready dict; write_report(rep, folder)
+```
+`rep`: `name, made_up, period {from, to, days}, budget, caveats [str], totals {riders, accessible_when_all_work,
+not_accessible_even_then, unknown_even_then, lost}` (all in journeys = riders x days; `lost` counts baseline-accessible
+journeys not accessible during the period), `plans`: for each budget 1..budget `{budget, steps, chosen, cost, restored,
+minutes_saved, comparison: {accessworks, busiest_station, longest_outage, hours_times_riders, random, exact (null when
+over 20 candidates)}}` in restored journeys, `stations`, `lines`, `elevators`.
+
+Each step: `rank, elevators [{id, station, station_name, label, status, days_out}], restored, minutes_saved, together`
+(true when several elevators were added at once and no single one of them restores as much alone at that point), `alone`
+({elevator: restored if only it is added to the earlier steps}), `rows`: the audit rows newly restored by this step, whose
+`restored` values sum to the step's `restored`. A row shows readable station names as well as ids.
+
+`caveats` always include: ridership is a stand-in and not a count of disabled riders; planning tool, not travel advice;
+and, only when they apply: made-up network; removed notices do not prove repairs; how many restored journeys rely on
+inferred links; how many journeys have unknown accessibility.
