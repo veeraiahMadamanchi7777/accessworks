@@ -187,8 +187,9 @@ class Problem:
                     covering.append(outage)
         return covering
 
-    def rows(self, R) -> list[dict]:
-        work = frozenset(R)
+    def rows(self, R, beyond=()) -> list[dict]:
+        """Every journey that repairing R restores, with its route. `beyond` leaves out those that set restores already."""
+        work, less = frozenset(R), frozenset(beyond)
         out = []
         for index, slot in enumerate(self.slots):
             repaired = work & slot.state
@@ -198,7 +199,8 @@ class Problem:
             after = self.router.evaluate(after_state)
             before = self._before[index]
             mask = self._masks[index]
-            restored_idx = np.flatnonzero(mask & after.ok & ~before.ok)
+            already = self.router.evaluate(slot.state - less).ok
+            restored_idx = np.flatnonzero(mask & after.ok & ~before.ok & ~already)
             iso_dates = tuple(_iso(d) for d in slot.dates)
             for i in restored_idx.tolist():
                 demand = self.net.demand[i]

@@ -88,6 +88,7 @@ class Router:
         self._eval_cache: dict[frozenset[str], Result] = {}
         self._walk_cache: dict[tuple[frozenset[str], bool], WalkTables] = {}
         self._scans: dict[tuple, tuple] = {}
+        self._traced: dict[tuple[int, int], list[dict]] = {}
         self._components = Components(net)
         self._alights: dict[frozenset[str], np.ndarray] = {}  # state -> arrival table; least recently used first
         self._hops: _HopTable | None = None
@@ -288,9 +289,15 @@ class Router:
         result = self.evaluate(key)
         if not result.ok[k]:
             return None
-        built = self._trace_one(self.net.demand[k], key, int(result.arrive[k]))
+        arrive = int(result.arrive[k])
+        # A route found for another state is still an earliest one here if its elevators work and the arrival is the same.
+        for built in self._traced.get((k, arrive), ()):
+            if key.isdisjoint(built["elevators"]):
+                return built
+        built = self._trace_one(self.net.demand[k], key, arrive)
         if built is None:
             raise AssertionError(f"{demand_id}: the traced route disagrees with the timetable scan")
+        self._traced.setdefault((k, arrive), []).append(built)
         return built
 
     def _scan_from(self, origin: str, depart: int, state: frozenset[str]):

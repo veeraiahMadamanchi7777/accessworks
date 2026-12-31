@@ -51,6 +51,30 @@ class Routing(unittest.TestCase):
                 before = got
         self.assertGreater(changed, 40)
 
+    def test_a_route_is_never_reused_where_it_does_not_work(self):
+        # Two routes of equal length through different elevators, and a slower third way.
+        checked = 0
+        for seed in SEEDS:
+            raw, r = make(seed), random.Random(seed)
+            # Twin every elevator: the same journey time through another machine.
+            for e in list(raw["elevators"]):
+                raw["elevators"].append(dict(e, id=e["id"] + "-twin"))
+            for l in list(raw["links"]):
+                if l["elevator"]:
+                    raw["links"].append(dict(l, id=l["id"] + "-twin", elevator=l["elevator"] + "-twin"))
+            router = Router(network_from_dict(raw))
+            for _ in range(6):
+                s = random_state(raw, r)
+                result = router.evaluate(s)
+                for d in raw["demand"]:
+                    t = router.trace(d["id"], s)
+                    if t:
+                        self.assertTrue(all(usable_sets(raw, s, t["links"])), (seed, d["id"]))
+                        last = t["legs"][-1]["arrive"] if t["legs"] else d["depart"]
+                        self.assertEqual((last - d["depart"]) / 60, result.minutes[d["id"]], (seed, d["id"]))
+                        checked += 1
+        self.assertGreater(checked, 500)
+
     def test_repair_never_makes_any_journey_worse(self):
         order = {"impossible": 0, "unknown": 1, "accessible": 2}
         for seed in SEEDS:

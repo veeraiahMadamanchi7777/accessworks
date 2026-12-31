@@ -49,10 +49,6 @@ def _days_out(slots, elevator: str) -> int:
     return days
 
 
-def _row_key(row) -> tuple:
-    return (row["demand"], row["depart"], tuple(row["dates"]), row["days"])
-
-
 def _decorate_row(row, names, demand_by_id) -> dict:
     demand = demand_by_id[row["demand"]]
     out = dict(row)
@@ -95,11 +91,6 @@ def _greedy_for_budgets(problem: Problem, budget: int) -> dict[int, object]:
         else:
             plans[b] = problem.greedy_bundle(b)
     return plans
-
-
-def _new_rows(before_rows, after_rows):
-    seen = {_row_key(r) for r in before_rows}
-    return [r for r in after_rows if _row_key(r) not in seen]
 
 
 def _totals(router: Router, slots, days: int) -> dict:
@@ -295,17 +286,14 @@ def build_report(net: Network, dates, budget) -> dict:
         plan = greedy_plans[b]
         steps_out = []
         chosen_so_far = []
-        prev_rows = []
         for rank, step in enumerate(plan.steps, start=1):
             added = tuple(step["added"])
             chosen_so_far.extend(added)
-            key = frozenset(chosen_so_far)
-            if key not in rows_of:  # smaller budgets usually repeat the first steps of larger ones
-                rows_of[key] = problem.rows(key)
-            after_rows = rows_of[key]
-            new_rows = [_decorate_row(r, names, demand_by_id) for r in _new_rows(prev_rows, after_rows)]
-            prev_rows = after_rows
             earlier = frozenset(chosen_so_far) - frozenset(added)
+            key = (earlier, added)
+            if key not in rows_of:  # smaller budgets usually repeat the first steps of larger ones
+                rows_of[key] = [_decorate_row(r, names, demand_by_id) for r in problem.rows(chosen_so_far, beyond=earlier)]
+            new_rows = rows_of[key]
             alone = {}
             for elev in added:
                 gain = problem.value(earlier | {elev}).restored - problem.value(earlier).restored
