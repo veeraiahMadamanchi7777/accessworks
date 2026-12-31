@@ -83,6 +83,9 @@ python3 -m accessworks nyc data/nyc --date 2026-11-04 --hours 8 --out out/nyc.js
 python3 -m accessworks replay out/nyc.json --from 2026-10-05 --to 2026-12-30 --weekdays --budget 10 --outdir out/nyc
 ```
 
+The second command took 8.5 minutes on an 8-core laptop and wrote about 385 MB, because it lists every journey behind every
+number. One week with `--budget 3` is much quicker.
+
 | To repeat | Run | Result file |
 |---|---|---|
 | New York comparison | `tools/nyc_holdout.py` | `docs/nyc_holdout.json` |
