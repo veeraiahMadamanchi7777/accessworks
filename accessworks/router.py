@@ -54,11 +54,19 @@ NAMES = ("impossible", "unknown", "accessible")
 class Result:
     """Answers for every demand record, in the order of net.demand.
 
-    `codes` and `arrive` are arrays for bulk work; `status` and `minutes` are the same facts by demand id.
+    `ok` (accessible), `codes` and `arrive` are arrays for bulk work; `status` and `minutes` are the same facts by
+    demand id. Telling "unknown" from "impossible" needs a second scan, done only when somebody asks.
     """
 
-    def __init__(self, net: Network, codes: np.ndarray, arrive: np.ndarray):
-        self._net, self.codes, self.arrive = net, codes, arrive
+    def __init__(self, net: Network, arrive: np.ndarray, optimistic):
+        self._net, self.arrive, self._optimistic, self._codes = net, arrive, optimistic, None
+        self.ok = arrive < INF
+
+    @property
+    def codes(self) -> np.ndarray:
+        if self._codes is None:
+            self._codes = np.where(self.ok, ACCESSIBLE, np.where(self._optimistic() < INF, UNKNOWN, IMPOSSIBLE)).astype(np.int8)
+        return self._codes
 
     @property
     def status(self) -> dict[str, str]:
@@ -109,10 +117,8 @@ class Router:
         cached = self._eval_cache.get(key)
         if cached is not None:
             return cached
-        cautious = self._arrivals(key, optimistic=False)
-        optimistic = self._arrivals(key, optimistic=True)
-        codes = np.where(cautious < INF, ACCESSIBLE, np.where(optimistic < INF, UNKNOWN, IMPOSSIBLE)).astype(np.int8)
-        result = self._eval_cache[key] = Result(self.net, codes, cautious)
+        result = self._eval_cache[key] = Result(self.net, self._arrivals(key, optimistic=False),
+                                                lambda: self._arrivals(key, optimistic=True))
         return result
 
     def _arrivals(self, state: frozenset[str], optimistic: bool) -> np.ndarray:
@@ -190,7 +196,7 @@ class Router:
         key = frozenset(state)
         k = self._position[demand_id]
         result = self.evaluate(key)
-        if result.codes[k] != ACCESSIBLE:
+        if not result.ok[k]:
             return None
         built = self._trace_one(self.net.demand[k], key, int(result.arrive[k]))
         if built is None:

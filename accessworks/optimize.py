@@ -7,7 +7,7 @@ from typing import NamedTuple
 
 import numpy as np
 
-from accessworks.router import ACCESSIBLE, IMPOSSIBLE, Router
+from accessworks.router import IMPOSSIBLE, Router
 
 
 class Value(NamedTuple):
@@ -114,8 +114,8 @@ class Problem:
         before = self._before[index]
         mask = self._masks[index]
         days = float(slot.days)
-        was_ok = before.codes == ACCESSIBLE
-        now_ok = after.codes == ACCESSIBLE
+        was_ok = before.ok
+        now_ok = after.ok
         restored_mask = mask & now_ok & ~was_ok
         both_mask = mask & was_ok & now_ok
         restored = float(self._riders[restored_mask].sum()) * days
@@ -166,13 +166,11 @@ class Problem:
             after = self.router.evaluate(after_state)
             before = self._before[index]
             mask = self._masks[index]
-            restored_idx = np.flatnonzero(mask & (after.codes == ACCESSIBLE) & (before.codes != ACCESSIBLE))
+            restored_idx = np.flatnonzero(mask & after.ok & ~before.ok)
             iso_dates = tuple(_iso(d) for d in slot.dates)
             for i in restored_idx.tolist():
                 demand = self.net.demand[i]
                 trace = self.router.trace(demand.id, after_state)
-                if trace is None:
-                    continue
                 used = set(trace["elevators"])
                 needs = sorted(e for e in repaired if e in used)
                 outage_ids = []
@@ -318,7 +316,7 @@ class Problem:
             after_all[index] = self.router.evaluate(repaired_state)
             before = self._before[index]
             mask = self._masks[index]
-            fixable = np.flatnonzero(mask & (before.codes != ACCESSIBLE) & (after_all[index].codes == ACCESSIBLE))
+            fixable = np.flatnonzero(mask & ~before.ok & after_all[index].ok)
             days = float(slot.days)
             for i in fixable.tolist():
                 scored.append((self._riders[i] * days, index, i))

@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessWorks plan</title>
+<style>
+  :root {
+    --paper: #f6f4ee;
+    --ink: #1d2430;
+    --restored: #0b5fa5;
+    --lost: #c2410c;
+    --muted: #5c6570;
+    --line: #c8c2b4;
+    --card: #fffdf8;
+    --focus: #0b5fa5;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  body { max-width: 1120px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+  @media (min-width: 800px) { body { padding: 2rem 1.75rem 4rem; } }
+  .banner {
+    border: 2px solid var(--ink);
+    padding: 0.7rem 0.9rem;
+    margin: 0 0 1.5rem;
+    font-weight: 650;
+  }
+  .banner.made-up { background: #efe6c9; }
+  .banner.real { background: #e7eef5; font-weight: 500; }
+  h1 { font-size: 1.15rem; font-weight: 650; margin: 0 0 0.4rem; }
+  .headline-num {
+    font-size: clamp(2.6rem, 8vw, 4.4rem);
+    font-weight: 750;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    color: var(--restored);
+    margin: 0.2rem 0 0.4rem;
+  }
+  .lede { font-size: 1.15rem; margin: 0 0 1.4rem; max-width: 40rem; }
+  .meta { color: var(--muted); margin: 0 0 1.5rem; }
+  h2 { font-size: 1.2rem; margin: 2rem 0 0.7rem; }
+  p { margin: 0 0 0.8rem; max-width: 42rem; }
+  .budgets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.4rem 0 1.2rem; }
+  .budgets button {
+    min-width: 2.6rem;
+    min-height: 2.6rem;
+    border: 2px solid var(--ink);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    padding: 0.3rem 0.7rem;
+  }
+  .budgets button[aria-pressed="true"] {
+    background: var(--restored);
+    color: #fff;
+    border-color: var(--restored);
+  }
+  .budgets button:focus-visible,
+  summary:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .map-wrap {
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 0.6rem;
+    overflow: hidden;
+  }
+  svg.map { width: 100%; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.8rem 1.2rem; margin: 0.7rem 0 0; font-size: 0.95rem; }
+  .legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .swatch { width: 0.9rem; height: 0.9rem; border: 2px solid var(--ink); display: inline-block; }
+  .swatch.lost { background: var(--lost); border-radius: 50%; }
+  .swatch.ok { background: #d9d3c5; border-radius: 50%; }
+  .swatch.work { background: transparent; border-color: var(--restored); border-width: 3px; border-radius: 50%; }
+  .cards { display: grid; gap: 0.9rem; }
+  article.step {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--restored);
+    padding: 0.9rem 1rem 1rem;
+  }
+  article.step h3 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+  .together {
+    display: inline-block;
+    border: 2px dashed var(--restored);
+    padding: 0.15rem 0.45rem;
+    margin: 0.3rem 0 0.5rem;
+    font-weight: 650;
+  }
+  details { margin-top: 0.6rem; }
+  summary { cursor: pointer; font-weight: 650; }
+  table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.35rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 650; }
+  tfoot td { font-weight: 700; border-top: 2px solid var(--ink); }
+  .chart { display: grid; gap: 0.45rem; margin-top: 0.6rem; }
+  .bar-row { display: grid; grid-template-columns: 9.5rem 1fr 4.2rem; gap: 0.5rem; align-items: center; }
+  @media (max-width: 520px) {
+    .bar-row { grid-template-columns: 1fr; gap: 0.15rem; }
+  }
+  .bar-track { background: #e4dfd3; height: 1.15rem; position: relative; }
+  .bar-fill { height: 100%; background: var(--muted); }
+  .bar-fill.ours { background: var(--restored); }
+  .bar-fill.best { background: var(--ink); }
+  .caveats { padding-left: 1.1rem; }
+  .caveats li { margin: 0 0 0.45rem; max-width: 42rem; }
+  .pin-label { font-size: 11px; font-weight: 700; fill: #fff; }
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div id="banner" class="banner" hidden></div>
+  <p class="meta" id="period"></p>
+  <h1 id="title"></h1>
+  <p class="headline-num" id="headline-num"></p>
+  <p class="lede" id="headline"></p>
+  <p>How many elevators can you fix?</p>
+  <div class="budgets" id="budgets" role="group" aria-label="Budget"></div>
+
+  <h2>Where the lost journeys are</h2>
+  <p>Each circle is a station. Bigger means more riders. Orange means a larger share of step-free journeys through that station were lost. A blue ring marks a station with chosen work. A cross means there is no documented step-free way. A question mark means we do not know.</p>
+  <div class="map-wrap">
+    <svg class="map" id="map" viewBox="0 0 800 480" role="img" aria-label="Station map"></svg>
+  </div>
+  <div class="legend">
+    <span><i class="swatch ok" aria-hidden="true"></i> Station</span>
+    <span><i class="swatch lost" aria-hidden="true"></i> Lost step-free journeys</span>
+    <span><i class="swatch work" aria-hidden="true"></i> Chosen work</span>
+    <span>× No documented step-free way</span>
+    <span>? Step-free way unknown</span>
+  </div>
+
+  <h2>The ranked list</h2>
+  <p id="list-intro"></p>
+  <div class="cards" id="steps"></div>
+
+  <h2>How the methods compare</h2>
+  <p>Journeys restored at this budget. AccessWorks is the recommended method. The exact best set is shown when the search is small enough to prove it.</p>
+  <div class="chart" id="chart"></div>
+
+  <h2>What this cannot tell you</h2>
+  <ul class="caveats" id="caveats"></ul>
+
+  <script type="application/json" id="plan-data"></script>
+  <script>
+  (function () {
+    var raw = document.getElementById("plan-data").textContent;
+    var rep = JSON.parse(raw);
+    var budget = rep.budget;
+    var plans = {};
+    (rep.plans || []).forEach(function (p) { plans[p.budget] = p; });
+
+    function el(tag, attrs, text) {
+      var node = document.createElement(tag);
+      if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+      if (text != null) node.textContent = text;
+      return node;
+    }
+    function svgEl(tag, attrs) {
+      var node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+      return node;
+    }
+    function fmt(n) {
+      if (n == null) return "—";
+      var x = Number(n);
+      if (!isFinite(x)) return String(n);
+      if (Math.abs(x - Math.round(x)) < 1e-6) return String(Math.round(x));
+      return x.toFixed(1);
+    }
+    function planNow() { return plans[budget]; }
+
+    var banner = document.getElementById("banner");
+    banner.hidden = false;
+    if (rep.made_up) {
+      banner.className = "banner made-up";
+      banner.textContent = "This network is made up. These numbers are not about New York or any real city.";
+    } else {
+      banner.className = "banner real";
+      banner.textContent = "These numbers come from public timetable, ridership and elevator records. They are for planning, not for a trip today.";
+    }
+    document.getElementById("title").textContent = rep.name || "AccessWorks";
+    var period = rep.period || {};
+    document.getElementById("period").textContent =
+      (period.from || "") + " to " + (period.to || "") + " · " + fmt(period.days) + " days";
+
+    var budgetBox = document.getElementById("budgets");
+    for (var b = 1; b <= rep.budget; b++) {
+      (function (n) {
+        var btn = el("button", { type: "button", "aria-pressed": n === budget ? "true" : "false" }, String(n));
+        btn.addEventListener("click", function () { setBudget(n); });
+        budgetBox.appendChild(btn);
+      })(b);
+    }
+
+    function setBudget(n) {
+      budget = n;
+      Array.prototype.forEach.call(budgetBox.querySelectorAll("button"), function (btn) {
+        btn.setAttribute("aria-pressed", btn.textContent === String(n) ? "true" : "false");
+      });
+      draw();
+    }
+
+    function chosenStations(plan) {
+      var set = {};
+      (plan.steps || []).forEach(function (step) {
+        (step.elevators || []).forEach(function (e) { set[e.station] = true; });
+      });
+      return set;
+    }
+
+    function pinIndex(plan) {
+      var pins = {};
+      (plan.steps || []).forEach(function (step) {
+        (step.elevators || []).forEach(function (e) {
+          if (!pins[e.station]) pins[e.station] = step.rank;
+        });
+      });
+      return pins;
+    }
+
+    function drawMap(plan) {
+      var svg = document.getElementById("map");
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      var stations = rep.stations || [];
+      if (!stations.length) return;
+      var xs = stations.map(function (s) { return s.x; });
+      var ys = stations.map(function (s) { return s.y; });
+      var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs);
+      var minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+      if (minX === maxX) { minX -= 1; maxX += 1; }
+      if (minY === maxY) { minY -= 1; maxY += 1; }
+      var pad = 36;
+      function X(x) { return pad + (x - minX) / (maxX - minX) * (800 - 2 * pad); }
+      function Y(y) { return pad + (maxY - y) / (maxY - minY) * (480 - 2 * pad); }
+      var byId = {};
+      stations.forEach(function (s) { byId[s.id] = s; });
+      (rep.lines || []).forEach(function (line) {
+        var pts = [];
+        (line.stations || []).forEach(function (id) {
+          var s = byId[id];
+          if (s) pts.push(X(s.x) + "," + Y(s.y));
+        });
+        if (pts.length >= 2) {
+          svg.appendChild(svgEl("polyline", {
+            points: pts.join(" "),
+            fill: "none",
+            stroke: "#8a8478",
+            "stroke-width": "3",
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round"
+          }));
+        }
+      });
+      var maxR = 1;
+      stations.forEach(function (s) { if (s.riders > maxR) maxR = s.riders; });
+      var work = chosenStations(plan);
+      var pins = pinIndex(plan);
+      stations.forEach(function (s) {
+        var r = 6 + 14 * Math.sqrt((s.riders || 0) / maxR);
+        var share = Math.max(0, Math.min(1, s.lost_share || 0));
+        var fill = share > 0.02 ? "#c2410c" : "#d9d3c5";
+        var g = svgEl("g");
+        if (work[s.id]) {
+          g.appendChild(svgEl("circle", {
+            cx: X(s.x), cy: Y(s.y), r: r + 5,
+            fill: "none", stroke: "#0b5fa5", "stroke-width": "3"
+          }));
+        }
+        g.appendChild(svgEl("circle", {
+          cx: X(s.x), cy: Y(s.y), r: r,
+          fill: fill, stroke: "#1d2430", "stroke-width": "1.5"
+        }));
+        if (share > 0.02) {
+          g.appendChild(svgEl("circle", {
+            cx: X(s.x), cy: Y(s.y), r: Math.max(2, r * share),
+            fill: "#c2410c", opacity: "0.95"
+          }));
+        }
+        if (s.step_free === "none") {
+          var t = svgEl("text", {
+            x: X(s.x), y: Y(s.y) + 4,
+            "text-anchor": "middle", fill: "#1d2430",
+            "font-size": "14", "font-weight": "700"
+          });
+          t.textContent = "×";
+          g.appendChild(t);
+        } else if (s.step_free === "unknown") {
+          var q = svgEl("text", {
+            x: X(s.x), y: Y(s.y) + 4,
+            "text-anchor": "middle", fill: "#1d2430",
+            "font-size": "13", "font-weight": "700"
+          });
+          q.textContent = "?";
+          g.appendChild(q);
+        }
+        if (pins[s.id]) {
+          var px = X(s.x) + r + 2, py = Y(s.y) - r - 2;
+          g.appendChild(svgEl("rect", {
+            x: px - 8, y: py - 12, width: 16, height: 16, fill: "#0b5fa5"
+          }));
+          var lab = svgEl("text", {
+            x: px, y: py, "text-anchor": "middle",
+            fill: "#fff", "font-size": "11", "font-weight": "700"
+          });
+          lab.textContent = String(pins[s.id]);
+          g.appendChild(lab);
+        }
+        var name = svgEl("text", {
+          x: X(s.x), y: Y(s.y) + r + 14,
+          "text-anchor": "middle", fill: "#1d2430", "font-size": "11"
+        });
+        name.textContent = s.name;
+        g.appendChild(name);
+        svg.appendChild(g);
+      });
+    }
+
+    function drawSteps(plan) {
+      var box = document.getElementById("steps");
+      while (box.firstChild) box.removeChild(box.firstChild);
+      var nElev = (plan.chosen || []).length;
+      document.getElementById("list-intro").textContent =
+        "Each card is one step. A step can name more than one elevator when they only help together. Open the table to see the journeys behind the number.";
+      (plan.steps || []).forEach(function (step) {
+        var card = el("article", { class: "step" });
+        var names = (step.elevators || []).map(function (e) {
+          return e.id + " at " + e.station_name + " (" + e.label + ")";
+        }).join("; ");
+        card.appendChild(el("h3", null, "Step " + step.rank + ". " + names));
+        card.appendChild(el("p", null, fmt(step.restored) + " step-free journeys come back at this step."));
+        if (step.together) {
+          card.appendChild(el("div", { class: "together" }, "These elevators only help together."));
+          var bits = [];
+          Object.keys(step.alone || {}).forEach(function (id) {
+            bits.push(id + " alone would restore " + fmt(step.alone[id]));
+          });
+          if (bits.length) card.appendChild(el("p", null, bits.join(". ") + "."));
+        }
+        var det = el("details");
+        det.appendChild(el("summary", null, "Where does this number come from?"));
+        var table = el("table");
+        var thead = el("thead");
+        var hr = el("tr");
+        ["From", "To", "Riders", "Days", "Journeys", "Outages", "Evidence"].forEach(function (h) {
+          hr.appendChild(el("th", { scope: "col" }, h));
+        });
+        thead.appendChild(hr);
+        table.appendChild(thead);
+        var tb = el("tbody");
+        var sum = 0;
+        (step.rows || []).forEach(function (row) {
+          sum += Number(row.restored) || 0;
+          var tr = el("tr");
+          tr.appendChild(el("td", null, row.origin_name || row.origin));
+          tr.appendChild(el("td", null, row.destination_name || row.destination));
+          tr.appendChild(el("td", null, fmt(row.riders)));
+          tr.appendChild(el("td", null, fmt(row.days)));
+          tr.appendChild(el("td", null, fmt(row.restored)));
+          tr.appendChild(el("td", null, (row.outages || []).join(", ")));
+          tr.appendChild(el("td", null, (row.evidence || []).join(", ")));
+          tb.appendChild(tr);
+        });
+        table.appendChild(tb);
+        var tf = el("tfoot");
+        var fr = el("tr");
+        var moreN = step.more_rows || 0;
+        var moreJ = step.more_journeys || 0;
+        var total = sum + moreJ;
+        var label = "Total";
+        if (moreN) label = "Total, including and " + moreN + " more rows, " + fmt(moreJ) + " journeys";
+        fr.appendChild(el("td", { colspan: "4" }, label));
+        fr.appendChild(el("td", null, fmt(total)));
+        fr.appendChild(el("td", { colspan: "2" }, "Matches " + fmt(step.restored)));
+        tf.appendChild(fr);
+        table.appendChild(tf);
+        det.appendChild(table);
+        card.appendChild(det);
+        box.appendChild(card);
+      });
+      if (!(plan.steps || []).length) {
+        box.appendChild(el("p", null, "No elevator in this budget restores a step-free journey."));
+      }
+    }
+
+    function drawChart(plan) {
+      var box = document.getElementById("chart");
+      while (box.firstChild) box.removeChild(box.firstChild);
+      var cmp = plan.comparison || {};
+      var rows = [
+        ["AccessWorks", cmp.accessworks, "ours"],
+        ["Busiest station first", cmp.busiest_station, ""],
+        ["Longest outage first", cmp.longest_outage, ""],
+        ["Hours out times riders", cmp.hours_times_riders, ""],
+        ["Random choice, average", cmp.random, ""],
+        ["Exact best set", cmp.exact, "best"]
+      ];
+      var max = 1;
+      rows.forEach(function (r) { if (r[1] != null && r[1] > max) max = r[1]; });
+      rows.forEach(function (r) {
+        var row = el("div", { class: "bar-row" });
+        row.appendChild(el("div", null, r[0]));
+        var track = el("div", { class: "bar-track" });
+        var fill = el("div", { class: "bar-fill" + (r[2] ? " " + r[2] : "") });
+        var width = r[1] == null ? 0 : Math.max(0, 100 * r[1] / max);
+        fill.style.width = width + "%";
+        track.appendChild(fill);
+        row.appendChild(track);
+        row.appendChild(el("div", null, r[1] == null ? "not run" : fmt(r[1])));
+        box.appendChild(row);
+      });
+    }
+
+    function draw() {
+      var plan = planNow();
+      var n = (plan.chosen || []).length;
+      document.getElementById("headline-num").textContent = fmt(plan.restored);
+      document.getElementById("headline").textContent =
+        "Fix these " + n + " elevator" + (n === 1 ? "" : "s") +
+        " and " + fmt(plan.restored) + " step-free journeys come back.";
+      drawMap(plan);
+      drawSteps(plan);
+      drawChart(plan);
+    }
+
+    var cave = document.getElementById("caveats");
+    (rep.caveats || []).forEach(function (c) { cave.appendChild(el("li", null, c)); });
+
+    draw();
+  })();
+  </script>
+</body>
+</html>

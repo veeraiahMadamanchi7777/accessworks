@@ -208,6 +208,63 @@ class Mapping(unittest.TestCase):
         self.assertTrue(r.trace(i, ())["relies_on_inferred"])
         self.assertNotEqual(r.evaluate({"EL1"}).status[i], "accessible")
 
+    def test_local_and_express_platforms_are_not_merged(self):
+        # line 2 also calls at stop 101N on trip "x9"; the graph puts line 1 and line 2 on different platforms
+        e = "Elevator"
+        GTFS["trips.txt"] += "2,WK,x9,0\n"
+        GTFS["stop_times.txt"] += "x9,101N,08:31:00,08:31:00,1\nx9,103N,08:45:00,08:45:00,2\n"
+        try:
+            raw = self.build([("101", 1, 10, "Hub", 1, 1, 1, "Subway", "1 2"), ("103", 3, 3, "Third Pl", 0, 0, 0, "Subway", "1"), *self.REST],
+                [("EL1", e, 1, 10, "YES", "YES", "Both", "-", "-", "+", "Passenger", "")],
+                [("Hub St", "EL1", e, "Hub St", "Street"), ("Hub St", "pid_1", "Platform", "EL1", e),
+                 ("Hub St", "pid_1", "Platform", "1-north", "Train"), ("Hub St", "pid_1", "Platform", "1-south", "Train"),
+                 ("Hub St", "Passage", "Mezzanine", "pid_1", "Platform"),
+                 ("Hub St", "Passage", "Mezzanine", "pid_2", "Platform"), ("Hub St", "pid_2", "Platform", "2-north", "Train")])
+        finally:
+            GTFS["trips.txt"] = GTFS["trips.txt"].replace("2,WK,x9,0\n", "")
+            GTFS["stop_times.txt"] = GTFS["stop_times.txt"].replace("x9,101N,08:31:00,08:31:00,1\nx9,103N,08:45:00,08:45:00,2\n", "")
+        first = {t["id"]: t["stops"][0]["platform"] for t in raw["trips"]}
+        self.assertEqual((first["n2"], first["x9"]), ("10:pid_1", "10:pid_2"))
+
+    MID = [("101", 1, 1, "First Av", 0, 0, 0, "Subway", "1"), ("102", 2, 2, "Middle St", 1, 1, 1, "Subway", "1"),
+           ("103", 3, 3, "Third Pl", 0, 0, 0, "Subway", "1"), ("202", 4, 4, "Ramp End", 1, 1, 1, "At Grade", "2"),
+           ("201", 5, 5, "Other", 0, 0, 0, "Subway", "2")]
+
+    def test_a_backup_elevator_is_not_invented(self):
+        # MTA's direction field says "Both" for each; the notes say each serves one side
+        raw = self.build(self.MID, [
+            ("EL1", "Elevator", 2, 2, "YES", "YES", "Both", "-", "-", "+", "Passenger", "Main St (NE corner) to Third Pl-bound platform"),
+            ("EL2", "Elevator", 2, 2, "YES", "YES", "Both", "-", "-", "+", "Passenger", "Main St (SW corner) to First Av-bound platform")])
+        self.assertEqual(self.between(raw, "2.street", "102N"), {("elevator", "EL1", "inferred")})
+        self.assertEqual(self.between(raw, "2.street", "102S"), {("elevator", "EL2", "inferred")})
+        self.assertEqual(self.between(raw, "102N", "102S"), set())
+
+    def test_direction_field_against_notes_is_unknown(self):
+        raw = self.build(self.MID, [("EL1", "Elevator", 2, 2, "YES", "YES", "Northbound", "-", "-", "+", "Passenger",
+                                     "Main St to First Av-bound platform")])
+        self.assertEqual({(k, e) for k, e, _ in self.between(raw, "2.street", "102N")}, {("unknown", "EL1"), ("unknown", None)})
+
+    def test_graph_against_mta_direction_is_unknown(self):
+        e = "Elevator"
+        raw = self.build(self.MID, [("EL1", e, 2, 2, "YES", "YES", "Southbound", "-", "-", "+", "Passenger", "")],
+                         [("M", "EL1", e, "M", "Street"), ("M", "EL1", e, "pid_1", "Platform"), ("M", "pid_1", "Platform", "1-north", "Train")])
+        self.assertIn(("unknown", "EL1", "unknown"), self.between(raw, "2:street:M", "2:pid_1"))
+        self.assertNotIn("elevator", {k for k, _, _ in self.between(raw, "2:street:M", "2:pid_1")})
+
+    def test_train_direction_comes_from_the_timetable(self):
+        from accessworks.nyc import _train_direction
+
+        class Service:
+            later = {("7N", "F"): [dict(stop_name="Roosevelt Island", borough="M"), dict(stop_name="Jamaica-179 St", borough="Q")],
+                     ("7S", "F"): [dict(stop_name="Coney Island-Stillwell Av", borough="Bk")]}
+
+            def later_stops(self, stop, line):
+                return self.later.get((stop, line), [])
+        m = dict(gtfs_stop_id="7", north_direction_label="Last Stop", south_direction_label="Queens")
+        for label, want in [("F-queens", "N"), ("F-jamaica", "N"), ("F-coney island", "S"), ("F-manhattan", "N"),
+                            ("F-brooklyn", "S"), ("F-north", "N"), ("F-xyzzy", None), ("F", None)]:
+            self.assertEqual(_train_direction(label, m, Service()), want, label)
+
 
 if __name__ == "__main__":
     unittest.main()

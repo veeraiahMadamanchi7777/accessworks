@@ -1,0 +1,1185 @@
+{
+ "made_up": true,
+ "a": {
+  "journeys": 200,
+  "stations": 36,
+  "right": 200,
+  "wrongly_accessible": 0,
+  "truth": {
+   "impossible": 149,
+   "accessible": 51
+  },
+  "passed": true
+ },
+ "b": {
+  "cities": 20,
+  "budget": 5,
+  "pooled": {
+   "accessworks": 3252935.0,
+   "single_greedy": 3252935.0,
+   "busiest_station": 843065.0,
+   "longest_outage": 2036325.0,
+   "hours_times_riders": 1939670.0,
+   "random": 580010.34,
+   "hindsight_all": 5212719.0
+  },
+  "accessworks_wins": {
+   "single_greedy": 0,
+   "busiest_station": 18,
+   "longest_outage": 18,
+   "hours_times_riders": 17,
+   "random": 20
+  },
+  "ties": {
+   "single_greedy": 20,
+   "busiest_station": 0,
+   "longest_outage": 0,
+   "hours_times_riders": 1,
+   "random": 0
+  },
+  "rows": [
+   {
+    "city": 100,
+    "broken_in_training": 42,
+    "restored_in_held_out": {
+     "accessworks": 43821.0,
+     "single_greedy": 43821.0,
+     "busiest_station": 233.0,
+     "longest_outage": 37519.0,
+     "hours_times_riders": 37519.0,
+     "random": 6845.42,
+     "hindsight_all": 84082.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S11-5",
+      "S17-2",
+      "S19-3",
+      "S21-3",
+      "S35-2"
+     ],
+     "single_greedy": [
+      "S11-5",
+      "S17-2",
+      "S19-3",
+      "S21-3",
+      "S35-2"
+     ],
+     "busiest_station": [
+      "S04-1",
+      "S14-1",
+      "S14-2",
+      "S32-1",
+      "S32-2"
+     ],
+     "longest_outage": [
+      "S10-1",
+      "S11-5",
+      "S17-2",
+      "S21-3",
+      "S26-4"
+     ],
+     "hours_times_riders": [
+      "S10-1",
+      "S10-2",
+      "S17-2",
+      "S21-3",
+      "S32-2"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 138043.0,
+     "single_greedy": 138043.0,
+     "busiest_station": 4499.0,
+     "longest_outage": 120311.0,
+     "hours_times_riders": 40970.0
+    }
+   },
+   {
+    "city": 101,
+    "broken_in_training": 35,
+    "restored_in_held_out": {
+     "accessworks": 37034.0,
+     "single_greedy": 37034.0,
+     "busiest_station": 13443.0,
+     "longest_outage": 51427.0,
+     "hours_times_riders": 46402.0,
+     "random": 21800.54,
+     "hindsight_all": 135162.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S14-1",
+      "S23-1",
+      "S23-2",
+      "S26-1",
+      "S28-1"
+     ],
+     "single_greedy": [
+      "S14-1",
+      "S23-1",
+      "S23-2",
+      "S26-1",
+      "S28-1"
+     ],
+     "busiest_station": [
+      "S06-2",
+      "S19-1",
+      "S19-2",
+      "S19-3",
+      "S26-1"
+     ],
+     "longest_outage": [
+      "S03-2",
+      "S03-3",
+      "S21-1",
+      "S23-1",
+      "S23-2"
+     ],
+     "hours_times_riders": [
+      "S03-2",
+      "S03-3",
+      "S19-1",
+      "S23-1",
+      "S26-1"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 377506.0,
+     "single_greedy": 377506.0,
+     "busiest_station": 196065.0,
+     "longest_outage": 138760.0,
+     "hours_times_riders": 252592.0
+    }
+   },
+   {
+    "city": 102,
+    "broken_in_training": 46,
+    "restored_in_held_out": {
+     "accessworks": 345641.0,
+     "single_greedy": 345641.0,
+     "busiest_station": 57529.0,
+     "longest_outage": 126989.0,
+     "hours_times_riders": 123725.0,
+     "random": 41426.76,
+     "hindsight_all": 491115.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S02-1",
+      "S10-1",
+      "S14-1",
+      "S14-2",
+      "S22-1"
+     ],
+     "single_greedy": [
+      "S02-1",
+      "S10-1",
+      "S14-1",
+      "S14-2",
+      "S22-1"
+     ],
+     "busiest_station": [
+      "S02-1",
+      "S03-3",
+      "S03-5",
+      "S03-6",
+      "S28-1"
+     ],
+     "longest_outage": [
+      "S02-1",
+      "S03-3",
+      "S14-4",
+      "S22-1",
+      "S22-3"
+     ],
+     "hours_times_riders": [
+      "S02-1",
+      "S03-3",
+      "S14-4",
+      "S22-1",
+      "S28-1"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 698925.0,
+     "single_greedy": 698925.0,
+     "busiest_station": 322535.0,
+     "longest_outage": 443912.0,
+     "hours_times_riders": 439984.0
+    }
+   },
+   {
+    "city": 103,
+    "broken_in_training": 47,
+    "restored_in_held_out": {
+     "accessworks": 68174.0,
+     "single_greedy": 68174.0,
+     "busiest_station": 0.0,
+     "longest_outage": 8837.0,
+     "hours_times_riders": 8837.0,
+     "random": 22688.08,
+     "hindsight_all": 213690.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S05-2",
+      "S13-1",
+      "S18-1",
+      "S25-3",
+      "S25-4"
+     ],
+     "single_greedy": [
+      "S05-2",
+      "S13-1",
+      "S18-1",
+      "S25-3",
+      "S25-4"
+     ],
+     "busiest_station": [
+      "S14-2",
+      "S14-3",
+      "S14-4",
+      "S14-5",
+      "S33-1"
+     ],
+     "longest_outage": [
+      "S11-3",
+      "S14-4",
+      "S18-1",
+      "S20-2",
+      "S25-3"
+     ],
+     "hours_times_riders": [
+      "S11-3",
+      "S14-4",
+      "S18-1",
+      "S25-3",
+      "S35-3"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 333985.0,
+     "single_greedy": 333985.0,
+     "busiest_station": 7478.0,
+     "longest_outage": 216957.0,
+     "hours_times_riders": 221133.0
+    }
+   },
+   {
+    "city": 104,
+    "broken_in_training": 36,
+    "restored_in_held_out": {
+     "accessworks": 286908.0,
+     "single_greedy": 286908.0,
+     "busiest_station": 191074.0,
+     "longest_outage": 294382.0,
+     "hours_times_riders": 286908.0,
+     "random": 73891.12,
+     "hindsight_all": 570731.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S03-2",
+      "S19-4",
+      "S22-2",
+      "S35-1",
+      "S35-2"
+     ],
+     "single_greedy": [
+      "S03-2",
+      "S19-4",
+      "S22-2",
+      "S35-1",
+      "S35-2"
+     ],
+     "busiest_station": [
+      "S11-2",
+      "S14-1",
+      "S14-2",
+      "S14-4",
+      "S35-2"
+     ],
+     "longest_outage": [
+      "S01-2",
+      "S09-2",
+      "S09-4",
+      "S19-4",
+      "S22-2"
+     ],
+     "hours_times_riders": [
+      "S11-2",
+      "S19-4",
+      "S22-2",
+      "S35-1",
+      "S35-2"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 732152.0,
+     "single_greedy": 732152.0,
+     "busiest_station": 422274.0,
+     "longest_outage": 540498.0,
+     "hours_times_riders": 688647.0
+    }
+   },
+   {
+    "city": 105,
+    "broken_in_training": 32,
+    "restored_in_held_out": {
+     "accessworks": 85393.0,
+     "single_greedy": 85393.0,
+     "busiest_station": 48011.0,
+     "longest_outage": 13476.0,
+     "hours_times_riders": 25393.0,
+     "random": 23935.58,
+     "hindsight_all": 203937.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S01-1",
+      "S03-3",
+      "S11-3",
+      "S14-2",
+      "S24-2"
+     ],
+     "single_greedy": [
+      "S01-1",
+      "S03-3",
+      "S11-3",
+      "S14-2",
+      "S24-2"
+     ],
+     "busiest_station": [
+      "S01-1",
+      "S03-1",
+      "S03-3",
+      "S09-1",
+      "S10-1"
+     ],
+     "longest_outage": [
+      "S09-1",
+      "S16-4",
+      "S20-1",
+      "S24-2",
+      "S36-1"
+     ],
+     "hours_times_riders": [
+      "S01-1",
+      "S09-1",
+      "S14-1",
+      "S16-4",
+      "S24-2"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 166133.0,
+     "single_greedy": 166133.0,
+     "busiest_station": 86195.0,
+     "longest_outage": 62491.0,
+     "hours_times_riders": 99970.0
+    }
+   },
+   {
+    "city": 106,
+    "broken_in_training": 29,
+    "restored_in_held_out": {
+     "accessworks": 92237.0,
+     "single_greedy": 92237.0,
+     "busiest_station": 70660.0,
+     "longest_outage": 26306.0,
+     "hours_times_riders": 57751.0,
+     "random": 22921.38,
+     "hindsight_all": 120225.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S06-1",
+      "S08-1",
+      "S16-1",
+      "S28-1",
+      "S30-1"
+     ],
+     "single_greedy": [
+      "S06-1",
+      "S08-1",
+      "S16-1",
+      "S28-1",
+      "S30-1"
+     ],
+     "busiest_station": [
+      "S06-1",
+      "S06-2",
+      "S07-1",
+      "S08-1",
+      "S27-1"
+     ],
+     "longest_outage": [
+      "S11-2",
+      "S12-3",
+      "S16-1",
+      "S30-1",
+      "S30-3"
+     ],
+     "hours_times_riders": [
+      "S06-1",
+      "S11-2",
+      "S16-1",
+      "S30-1",
+      "S30-3"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 212038.0,
+     "single_greedy": 212038.0,
+     "busiest_station": 117888.0,
+     "longest_outage": 81079.0,
+     "hours_times_riders": 168825.0
+    }
+   },
+   {
+    "city": 107,
+    "broken_in_training": 54,
+    "restored_in_held_out": {
+     "accessworks": 102457.0,
+     "single_greedy": 102457.0,
+     "busiest_station": 53148.0,
+     "longest_outage": 34530.0,
+     "hours_times_riders": 70493.0,
+     "random": 29222.2,
+     "hindsight_all": 247155.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S01-2",
+      "S04-1",
+      "S05-1",
+      "S11-1",
+      "S12-1"
+     ],
+     "single_greedy": [
+      "S01-2",
+      "S04-1",
+      "S05-1",
+      "S11-1",
+      "S12-1"
+     ],
+     "busiest_station": [
+      "S03-1",
+      "S03-2",
+      "S03-3",
+      "S04-1",
+      "S04-2"
+     ],
+     "longest_outage": [
+      "S05-1",
+      "S11-5",
+      "S12-1",
+      "S19-3",
+      "S22-5"
+     ],
+     "hours_times_riders": [
+      "S03-3",
+      "S04-1",
+      "S05-1",
+      "S11-5",
+      "S19-3"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 187693.0,
+     "single_greedy": 187693.0,
+     "busiest_station": 79656.0,
+     "longest_outage": 99909.0,
+     "hours_times_riders": 125562.0
+    }
+   },
+   {
+    "city": 108,
+    "broken_in_training": 38,
+    "restored_in_held_out": {
+     "accessworks": 789905.0,
+     "single_greedy": 789905.0,
+     "busiest_station": 84416.0,
+     "longest_outage": 722725.0,
+     "hours_times_riders": 819653.0,
+     "random": 135466.56,
+     "hindsight_all": 977869.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S02-1",
+      "S03-1",
+      "S06-1",
+      "S11-1",
+      "S19-1"
+     ],
+     "single_greedy": [
+      "S02-1",
+      "S03-1",
+      "S06-1",
+      "S11-1",
+      "S19-1"
+     ],
+     "busiest_station": [
+      "S14-2",
+      "S14-4",
+      "S19-1",
+      "S19-2",
+      "S19-3"
+     ],
+     "longest_outage": [
+      "S02-1",
+      "S03-1",
+      "S06-1",
+      "S06-2",
+      "S10-4"
+     ],
+     "hours_times_riders": [
+      "S03-1",
+      "S03-3",
+      "S06-1",
+      "S06-2",
+      "S14-2"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 1049863.0,
+     "single_greedy": 1049863.0,
+     "busiest_station": 60491.0,
+     "longest_outage": 931059.0,
+     "hours_times_riders": 870499.0
+    }
+   },
+   {
+    "city": 109,
+    "broken_in_training": 42,
+    "restored_in_held_out": {
+     "accessworks": 340886.0,
+     "single_greedy": 340886.0,
+     "busiest_station": 75798.0,
+     "longest_outage": 246293.0,
+     "hours_times_riders": 128650.0,
+     "random": 27845.54,
+     "hindsight_all": 474247.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S06-3",
+      "S08-1",
+      "S11-2",
+      "S28-1",
+      "S33-1"
+     ],
+     "single_greedy": [
+      "S06-3",
+      "S08-1",
+      "S11-2",
+      "S28-1",
+      "S33-1"
+     ],
+     "busiest_station": [
+      "S22-3",
+      "S22-6",
+      "S33-1",
+      "S33-2",
+      "S33-3"
+     ],
+     "longest_outage": [
+      "S08-1",
+      "S11-2",
+      "S27-1",
+      "S28-1",
+      "S30-2"
+     ],
+     "hours_times_riders": [
+      "S08-1",
+      "S14-4",
+      "S22-3",
+      "S28-1",
+      "S33-1"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 493216.0,
+     "single_greedy": 493216.0,
+     "busiest_station": 123509.0,
+     "longest_outage": 341238.0,
+     "hours_times_riders": 265679.0
+    }
+   },
+   {
+    "city": 110,
+    "broken_in_training": 46,
+    "restored_in_held_out": {
+     "accessworks": 156817.0,
+     "single_greedy": 156817.0,
+     "busiest_station": 32588.0,
+     "longest_outage": 80176.0,
+     "hours_times_riders": 80176.0,
+     "random": 16117.36,
+     "hindsight_all": 214055.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S19-3",
+      "S26-1",
+      "S28-1",
+      "S28-2",
+      "S34-1"
+     ],
+     "single_greedy": [
+      "S19-3",
+      "S26-1",
+      "S28-1",
+      "S28-2",
+      "S34-1"
+     ],
+     "busiest_station": [
+      "S06-1",
+      "S06-5",
+      "S22-1",
+      "S22-3",
+      "S22-4"
+     ],
+     "longest_outage": [
+      "S05-1",
+      "S19-2",
+      "S19-3",
+      "S26-1",
+      "S28-1"
+     ],
+     "hours_times_riders": [
+      "S19-2",
+      "S19-3",
+      "S22-3",
+      "S26-1",
+      "S28-1"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 527801.0,
+     "single_greedy": 527801.0,
+     "busiest_station": 88319.0,
+     "longest_outage": 379013.0,
+     "hours_times_riders": 376608.0
+    }
+   },
+   {
+    "city": 111,
+    "broken_in_training": 44,
+    "restored_in_held_out": {
+     "accessworks": 209212.0,
+     "single_greedy": 209212.0,
+     "busiest_station": 63009.0,
+     "longest_outage": 63009.0,
+     "hours_times_riders": 80273.0,
+     "random": 39281.82,
+     "hindsight_all": 300344.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S04-1",
+      "S06-1",
+      "S11-1",
+      "S19-1",
+      "S34-1"
+     ],
+     "single_greedy": [
+      "S04-1",
+      "S06-1",
+      "S11-1",
+      "S19-1",
+      "S34-1"
+     ],
+     "busiest_station": [
+      "S11-4",
+      "S19-1",
+      "S19-3",
+      "S19-4",
+      "S30-2"
+     ],
+     "longest_outage": [
+      "S06-2",
+      "S11-4",
+      "S19-1",
+      "S23-2",
+      "S33-2"
+     ],
+     "hours_times_riders": [
+      "S04-3",
+      "S06-2",
+      "S11-4",
+      "S19-1",
+      "S33-2"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 507422.0,
+     "single_greedy": 507422.0,
+     "busiest_station": 335020.0,
+     "longest_outage": 339186.0,
+     "hours_times_riders": 325149.0
+    }
+   },
+   {
+    "city": 112,
+    "broken_in_training": 50,
+    "restored_in_held_out": {
+     "accessworks": 111705.0,
+     "single_greedy": 111705.0,
+     "busiest_station": 126173.0,
+     "longest_outage": 58166.0,
+     "hours_times_riders": 40424.0,
+     "random": 17988.12,
+     "hindsight_all": 253835.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S03-1",
+      "S05-1",
+      "S11-1",
+      "S26-1",
+      "S28-1"
+     ],
+     "single_greedy": [
+      "S03-1",
+      "S05-1",
+      "S11-1",
+      "S26-1",
+      "S28-1"
+     ],
+     "busiest_station": [
+      "S03-1",
+      "S03-2",
+      "S07-1",
+      "S07-2",
+      "S19-6"
+     ],
+     "longest_outage": [
+      "S02-3",
+      "S03-1",
+      "S05-1",
+      "S11-1",
+      "S28-2"
+     ],
+     "hours_times_riders": [
+      "S03-1",
+      "S17-1",
+      "S19-6",
+      "S28-1",
+      "S28-2"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 861251.0,
+     "single_greedy": 861251.0,
+     "busiest_station": 735680.0,
+     "longest_outage": 834839.0,
+     "hours_times_riders": 771671.0
+    }
+   },
+   {
+    "city": 113,
+    "broken_in_training": 35,
+    "restored_in_held_out": {
+     "accessworks": 58098.0,
+     "single_greedy": 58098.0,
+     "busiest_station": 0.0,
+     "longest_outage": 26337.0,
+     "hours_times_riders": 0.0,
+     "random": 16619.3,
+     "hindsight_all": 135073.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S06-4",
+      "S11-2",
+      "S15-2",
+      "S18-2",
+      "S22-4"
+     ],
+     "single_greedy": [
+      "S06-4",
+      "S11-2",
+      "S15-2",
+      "S18-2",
+      "S22-4"
+     ],
+     "busiest_station": [
+      "S22-1",
+      "S22-2",
+      "S22-3",
+      "S22-4",
+      "S22-5"
+     ],
+     "longest_outage": [
+      "S06-3",
+      "S09-1",
+      "S15-2",
+      "S22-4",
+      "S33-2"
+     ],
+     "hours_times_riders": [
+      "S06-3",
+      "S22-2",
+      "S22-4",
+      "S22-5",
+      "S33-2"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 130314.0,
+     "single_greedy": 130314.0,
+     "busiest_station": 21769.0,
+     "longest_outage": 45800.0,
+     "hours_times_riders": 21177.0
+    }
+   },
+   {
+    "city": 114,
+    "broken_in_training": 40,
+    "restored_in_held_out": {
+     "accessworks": 15724.0,
+     "single_greedy": 15724.0,
+     "busiest_station": 18153.0,
+     "longest_outage": 0.0,
+     "hours_times_riders": 5576.0,
+     "random": 7393.78,
+     "hindsight_all": 74889.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S11-3",
+      "S14-4",
+      "S16-3",
+      "S20-1",
+      "S27-2"
+     ],
+     "single_greedy": [
+      "S11-3",
+      "S14-4",
+      "S16-3",
+      "S20-1",
+      "S27-2"
+     ],
+     "busiest_station": [
+      "S14-1",
+      "S14-2",
+      "S14-3",
+      "S14-4",
+      "S27-2"
+     ],
+     "longest_outage": [
+      "S11-1",
+      "S12-2",
+      "S12-4",
+      "S23-3",
+      "S33-4"
+     ],
+     "hours_times_riders": [
+      "S12-2",
+      "S14-3",
+      "S20-1",
+      "S23-3",
+      "S27-2"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 105036.0,
+     "single_greedy": 105036.0,
+     "busiest_station": 46835.0,
+     "longest_outage": 5479.0,
+     "hours_times_riders": 40837.0
+    }
+   },
+   {
+    "city": 115,
+    "broken_in_training": 43,
+    "restored_in_held_out": {
+     "accessworks": 83821.0,
+     "single_greedy": 83821.0,
+     "busiest_station": 0.0,
+     "longest_outage": 0.0,
+     "hours_times_riders": 0.0,
+     "random": 7962.96,
+     "hindsight_all": 85834.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S03-1",
+      "S13-1",
+      "S14-1",
+      "S14-4",
+      "S18-1"
+     ],
+     "single_greedy": [
+      "S03-1",
+      "S13-1",
+      "S14-1",
+      "S14-4",
+      "S18-1"
+     ],
+     "busiest_station": [
+      "S11-1",
+      "S11-2",
+      "S11-4",
+      "S29-2",
+      "S29-3"
+     ],
+     "longest_outage": [
+      "S07-2",
+      "S10-2",
+      "S13-1",
+      "S14-2",
+      "S15-1"
+     ],
+     "hours_times_riders": [
+      "S10-2",
+      "S11-1",
+      "S13-1",
+      "S14-2",
+      "S22-3"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 450131.0,
+     "single_greedy": 450131.0,
+     "busiest_station": 0.0,
+     "longest_outage": 336245.0,
+     "hours_times_riders": 335204.0
+    }
+   },
+   {
+    "city": 116,
+    "broken_in_training": 43,
+    "restored_in_held_out": {
+     "accessworks": 34536.0,
+     "single_greedy": 34536.0,
+     "busiest_station": 0.0,
+     "longest_outage": 30652.0,
+     "hours_times_riders": 25564.0,
+     "random": 5222.76,
+     "hindsight_all": 40211.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S06-1",
+      "S14-4",
+      "S20-1",
+      "S34-1",
+      "S36-1"
+     ],
+     "single_greedy": [
+      "S06-1",
+      "S14-4",
+      "S20-1",
+      "S34-1",
+      "S36-1"
+     ],
+     "busiest_station": [
+      "S11-3",
+      "S22-1",
+      "S22-2",
+      "S22-3",
+      "S22-4"
+     ],
+     "longest_outage": [
+      "S03-4",
+      "S10-5",
+      "S18-1",
+      "S33-4",
+      "S34-1"
+     ],
+     "hours_times_riders": [
+      "S03-2",
+      "S03-4",
+      "S11-3",
+      "S22-4",
+      "S34-1"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 168011.0,
+     "single_greedy": 168011.0,
+     "busiest_station": 31318.0,
+     "longest_outage": 84917.0,
+     "hours_times_riders": 94486.0
+    }
+   },
+   {
+    "city": 117,
+    "broken_in_training": 39,
+    "restored_in_held_out": {
+     "accessworks": 225244.0,
+     "single_greedy": 225244.0,
+     "busiest_station": 0.0,
+     "longest_outage": 120137.0,
+     "hours_times_riders": 0.0,
+     "random": 36146.3,
+     "hindsight_all": 294188.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S03-1",
+      "S04-2",
+      "S09-1",
+      "S13-1",
+      "S33-2"
+     ],
+     "single_greedy": [
+      "S03-1",
+      "S04-2",
+      "S09-1",
+      "S13-1",
+      "S33-2"
+     ],
+     "busiest_station": [
+      "S06-2",
+      "S06-3",
+      "S06-4",
+      "S06-5",
+      "S22-5"
+     ],
+     "longest_outage": [
+      "S04-2",
+      "S09-1",
+      "S13-1",
+      "S20-1",
+      "S22-5"
+     ],
+     "hours_times_riders": [
+      "S06-4",
+      "S20-1",
+      "S20-3",
+      "S22-5",
+      "S22-6"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 466274.0,
+     "single_greedy": 466274.0,
+     "busiest_station": 12364.0,
+     "longest_outage": 281980.0,
+     "hours_times_riders": 13464.0
+    }
+   },
+   {
+    "city": 118,
+    "broken_in_training": 40,
+    "restored_in_held_out": {
+     "accessworks": 70505.0,
+     "single_greedy": 70505.0,
+     "busiest_station": 2614.0,
+     "longest_outage": 65742.0,
+     "hours_times_riders": 66702.0,
+     "random": 17056.3,
+     "hindsight_all": 139470.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S11-2",
+      "S13-1",
+      "S19-1",
+      "S19-2",
+      "S20-1"
+     ],
+     "single_greedy": [
+      "S11-2",
+      "S13-1",
+      "S19-1",
+      "S19-2",
+      "S20-1"
+     ],
+     "busiest_station": [
+      "S06-3",
+      "S22-1",
+      "S22-2",
+      "S22-3",
+      "S22-5"
+     ],
+     "longest_outage": [
+      "S06-3",
+      "S06-5",
+      "S11-2",
+      "S13-1",
+      "S19-1"
+     ],
+     "hours_times_riders": [
+      "S06-3",
+      "S06-5",
+      "S11-2",
+      "S13-1",
+      "S20-1"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 259291.0,
+     "single_greedy": 259291.0,
+     "busiest_station": 15119.0,
+     "longest_outage": 183314.0,
+     "hours_times_riders": 207872.0
+    }
+   },
+   {
+    "city": 119,
+    "broken_in_training": 41,
+    "restored_in_held_out": {
+     "accessworks": 94817.0,
+     "single_greedy": 94817.0,
+     "busiest_station": 6216.0,
+     "longest_outage": 29622.0,
+     "hours_times_riders": 35624.0,
+     "random": 10178.46,
+     "hindsight_all": 156607.0
+    },
+    "chosen": {
+     "accessworks": [
+      "S06-1",
+      "S14-1",
+      "S18-2",
+      "S23-3",
+      "S26-1"
+     ],
+     "single_greedy": [
+      "S06-1",
+      "S14-1",
+      "S18-2",
+      "S23-3",
+      "S26-1"
+     ],
+     "busiest_station": [
+      "S09-2",
+      "S09-3",
+      "S26-1",
+      "S26-2",
+      "S26-3"
+     ],
+     "longest_outage": [
+      "S01-1",
+      "S13-2",
+      "S14-3",
+      "S18-2",
+      "S23-3"
+     ],
+     "hours_times_riders": [
+      "S01-1",
+      "S14-3",
+      "S14-6",
+      "S23-3",
+      "S26-1"
+     ]
+    },
+    "restored_in_training": {
+     "accessworks": 169714.0,
+     "single_greedy": 169714.0,
+     "busiest_station": 51490.0,
+     "longest_outage": 72072.0,
+     "hours_times_riders": 89578.0
+    }
+   }
+  ],
+  "ratio_to_busiest": 3.858462870597166,
+  "passed": true
+ }
+}

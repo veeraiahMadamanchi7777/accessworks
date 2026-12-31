@@ -182,13 +182,14 @@ inventory fields name the same landings (street, any mezzanine, platform; compar
 A graph elevator that is no longer a current elevator contributes nothing. One `station_name` may cover several
 complexes: an edge belongs to the complex of its elevator; other edges to the complex their places already belong to
 if unique, else they are dropped and counted. Each graph platform is one node `<complex>:<pid>`.
-A Train `X-word` on a platform says which trains stop there: line X, and direction N or S. `north`/`south` are literal;
-other words match the member station's `north_direction_label` / `south_direction_label` (case-insensitive, any word of 4 or
-more letters in common); no match or both: that entry is ignored and counted.
-A trip stop (stop id, line) then uses the platform listing that line and direction for that member station (the member
-whose `daytime_routes` include the line; else any). If the line is not listed but exactly one graph platform serves
-that stop id by another line, use it. Otherwise the stop gets its own node named by the stop id, with an `unknown` link to
-the street if flagged accessible, else `stairs`.
+A Train `X-word` on a platform says which trains stop there: line X, and direction N or S. `north`/`south` are literal; for
+other words the timetable decides: the direction in which line X's later stops are in that borough or carry that name.
+Only if neither direction matches are the station list's direction labels tried (some contradict each other). No match or
+two matches: the entry is ignored and counted.
+A trip stop is matched by **stop id and line together**, so local and express platforms stay apart: the platform
+listing that member station, line and direction; if none, the platform other lines use at that stop, when there is
+exactly one; otherwise its own node named by the stop id. Where the station list says only the local platform is
+step-free (`LOCAL_ONLY`: 86 St on Lexington Av), express trains get a separate stairs-only node.
 
 *Inventory rule.* Landings from fields: street if `street_access` YES; mezzanine 1, 2, platform where `+`. Landings from
 `notes`, when they read "P to Q": each side names mezzanine if it contains "mezz", platform if it contains "platform", and the
@@ -201,8 +202,8 @@ naming the elevator. An elevator whose platform landing serves both directions i
 Nodes: `<mrn>.street`, `<mrn>.mezzanine`, `<mrn>.mezzanine2`, platforms `<gtfs_stop_id>N` / `S`.
 
 **Checking against the accessibility flags**, last, for each member station and direction (all elevators working):
-- flag 0: every elevator link touching that direction's own platform node becomes `unknown`; if there is none, a `stairs`
-  link. On a graph platform, that stop is instead moved to its own stairs-only node.
+- flag 0: every elevator or level link touching that direction's own platform node becomes `unknown`; if there is none, a `stairs`
+  link. Such a stop always has its own node, never a shared graph platform.
 - flag 1 and connected to a street by known links: nothing to do.
 - flag 1, not connected, no elevator at the whole complex, `structure` "At Grade" or "Open Cut": `ramp`, 60 s, `inferred`.
 - flag 1, not connected, otherwise: `unknown` street-platform link, 90 s. This is what stops an elevator filed under a
