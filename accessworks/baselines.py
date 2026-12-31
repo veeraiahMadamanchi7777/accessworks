@@ -1,0 +1,88 @@
+"""Simple ranking baselines that spend a budget on candidate elevators."""
+
+from __future__ import annotations
+
+import random
+
+from accessworks.optimize import Plan, Problem, Value
+
+
+def _station_riders(problem: Problem) -> dict[str, float]:
+    riders = {s.id: 0.0 for s in problem.net.stations}
+    for demand in problem.net.demand:
+        riders[demand.origin] = riders.get(demand.origin, 0.0) + demand.riders
+        riders[demand.destination] = riders.get(demand.destination, 0.0) + demand.riders
+    return riders
+
+
+def _outage_days(problem: Problem) -> dict[str, float]:
+    days = {e: 0.0 for e in problem.candidates}
+    for slot in problem.slots:
+        for elev in slot.state:
+            if elev in days:
+                days[elev] += slot.days
+    return days
+
+
+def _walk(problem: Problem, budget, order, method: str) -> Plan:
+    chosen = []
+    spent = 0.0
+    steps = []
+    remaining = float(budget)
+    for elev in order:
+        cost = problem.costs[elev]
+        if cost > remaining:
+            continue
+        before = problem.value(chosen)
+        chosen.append(elev)
+        remaining -= cost
+        spent += cost
+        total = problem.value(chosen)
+        gain = Value(total.restored - before.restored, total.minutes_saved - before.minutes_saved)
+        steps.append({"added": (elev,), "cost": cost, "gain": gain, "total": total})
+    ids = tuple(sorted(chosen))
+    return Plan(method, ids, steps, spent, problem.value(ids))
+
+
+def busiest_station(problem: Problem, budget) -> Plan:
+    riders = _station_riders(problem)
+    outage = _outage_days(problem)
+    station = {e.id: e.station for e in problem.net.elevators}
+    order = sorted(
+        problem.candidates,
+        key=lambda e: (-riders.get(station[e], 0.0), -outage[e], e),
+    )
+    return _walk(problem, budget, order, "busiest_station")
+
+
+def longest_outage(problem: Problem, budget) -> Plan:
+    outage = _outage_days(problem)
+    order = sorted(problem.candidates, key=lambda e: (-outage[e], e))
+    return _walk(problem, budget, order, "longest_outage")
+
+
+def hours_times_riders(problem: Problem, budget) -> Plan:
+    riders = _station_riders(problem)
+    outage = _outage_days(problem)
+    station = {e.id: e.station for e in problem.net.elevators}
+    order = sorted(
+        problem.candidates,
+        key=lambda e: (-(outage[e] * riders.get(station[e], 0.0)), e),
+    )
+    return _walk(problem, budget, order, "hours_times_riders")
+
+
+def random_mean(problem: Problem, budget, draws=200, seed=0) -> Value:
+    rng = random.Random(seed)
+    if draws <= 0:
+        return Value(0.0, 0.0)
+    restored = 0.0
+    minutes = 0.0
+    base = list(problem.candidates)
+    for _ in range(draws):
+        order = list(base)
+        rng.shuffle(order)
+        plan = _walk(problem, budget, order, "random")
+        restored += plan.value.restored
+        minutes += plan.value.minutes_saved
+    return Value(restored / draws, minutes / draws)
